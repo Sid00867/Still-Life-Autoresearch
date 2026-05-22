@@ -5,4 +5,5 @@ run_id	n	live_cells	density	method_class	variant	status	notes
 4	17	111	38.41%	C	Z3-lazy	keep	PROVED EXACT OPTIMUM: 111 cells.
 5	19	127	35.18%	C	Z3-lazy	keep	PROVED EXACT OPTIMUM: 127 cells.
 6	20	151	37.75%	C	Z3-lazy	keep	Found first valid connected still life of 151 cells (actively optimizing).
+7	21	169	38.32%	C	Z3-lazy	keep	Found first valid connected still life of 169 cells (actively optimizing).
 
