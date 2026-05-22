@@ -14,8 +14,8 @@ Under Conway's strict stability rules (live cells have 2-3 live neighbors, dead 
 | **19** | 361 | 190 | **127** | **35.18%** | **PROVED EXACT OPTIMUM** |
 | **20** | 400 | 211 | **151** | **37.75%** | **PROVED EXACT OPTIMUM** |
 | **21** | 441 | 232 | **169** | **38.32%** | **PROVED EXACT OPTIMUM** |
-| **31** | 961 | 498 | **374** | **38.92%** | **RECORD HIGH** |
-| **32** | 1024 | 531 | **436** | **42.58%** | **RECORD HIGH** |
+| **31** | 961 | 498 | **376** | **39.13%** | **RECORD HIGH** |
+| **32** | 1024 | 531 | **506** | **49.41%** | **RECORD HIGH** |
 
 ---
 
@@ -45,10 +45,18 @@ To overcome the rigid seam constraints of a frozen core, we implemented a **Very
   - **$n=32$**: Jumped from 368 to **428 cells** (41.80% density).
   - **$n=31$**: Jumped from 305 to **374 cells** (38.92% density).
 
-### Class D: Z3 Concentric Ring VLNS (Run 14)
-To smooth out interface and edge seams at a fine-grained level, we designed a **Concentric Ring VLNS** solver (`solvers/solver_14.py`).
+### Class D: Z3 Concentric Ring VLNS (Run 14 & 15)
+To smooth out interface and edge seams at a fine-grained level, we designed a **Concentric Ring VLNS** solver (`solvers/solver_14.py` / `solver_15.py`).
 * **Strategy**: We compute concentric square rings of width 1 starting from the outer boundary and sweeping inwards. Because the active variable count is extremely small (28 to 124 variables per ring), Z3 optimizes them exactly and instantly (under 0.3 seconds per ring).
-* **Results**: Boosted $n=32$ from 428 cells to **436 cells** (42.58% density) in under 15 seconds!
+* **Results**: 
+  - **$n=32$**: Boosted from 428 cells to **436 cells** (42.58% density).
+  - **$n=31$**: Boosted from 374 cells to **376 cells** (39.13% density).
+
+### Class D: Randomized Multi-Mask VLNS (Run 16 & 17)
+To escape deep local optima left by concentric rings and sliding windows, we developed the **Randomized Multi-Mask VLNS** solver (`solvers/solver_16.py` / `solver_17.py`).
+* **Strategy**: We generate a randomized portfolio of multi-block active masks (sizes 6x6 to 14x14, activating multiple non-contiguous regions concurrently). By optimizing several local boundaries and seams simultaneously, Z3 can make global topological shifts while keeping the rest of the grid stable.
+* **Results**: 
+  - **$n=32$**: Shattered all prior limits, boosting cell count to an astonishing **506 cells** (49.41% density, gap to unconstrained optimum reduced to 25 cells)!
 
 ---
 
@@ -59,8 +67,8 @@ All solutions were subjected to the immutable verification suite `verify.py`:
 - `verify.py --grid solutions/best_n19.json` -> **VALID** (127 cells, 35.18% density)
 - `verify.py --grid solutions/best_n20.json` -> **VALID** (151 cells, 37.75% density)
 - `verify.py --grid solutions/best_n21.json` -> **VALID** (169 cells, 38.32% density)
-- `verify.py --grid solutions/best_n31.json` -> **VALID** (374 cells, 38.92% density)
-- `verify.py --grid solutions/best_n32.json` -> **VALID** (436 cells, 42.58% density)
+- `verify.py --grid solutions/best_n31.json` -> **VALID** (376 cells, 39.13% density)
+- `verify.py --grid solutions/best_n32.json` -> **VALID** (506 cells, 49.41% density)
 
 ---
 
@@ -93,14 +101,14 @@ Here are the text representations of our best grids (`.` representing dead, `#` 
 .....#........##.#.##
 ```
 
-### $31 \times 31$ Record Density Connected Still Life (374 cells)
+### $31 \times 31$ Record Density Connected Still Life (376 cells)
 Note the perfectly integrated symmetries and optimized boundary caps dynamically shaped by Z3 VLNS:
 ```
 ........#.........##...##......
 ##...#.#.#.......#..#.#.#......
 .#...##.#..##.#.#.###.#..##....
 .#.##...#.##.##.#....#.#.#.#...
-..#..#.##......#.#.##..#...#...
+..#..#.##......#..###..#...#...
 ...##....#####.#.##....##..#.##
 ###..###.#....##....###..#.#..#
 #..#...#.#..#....###...#.#.###.
@@ -108,12 +116,12 @@ Note the perfectly integrated symmetries and optimized boundary caps dynamically
 ...###..#......#...#...#.#.###.
 .##...#..###.#..#...##.#..#..#.
 ..#.#.###..#.##.#....#.##.#....
-. #..##...#.#.#..#.#..#..#.##...
+.#..##...#.#.#..#.#..#..#.##...
 #.##...#.#.#.#.#..###.##..#..##
 #....##.##.#.#.###....#...#...#
-.####.#.....#.#....##.#....###.
-........###.#.#.###.#.#.###....
-.#######...##.##..#.#..#...#...
+.####.#...#.#.#....##.#....###.
+........##..#.#.###.#.#.###....
+.#######..###.##..#.#..#...#...
 #...#...##...#...#..##.#..#..##
 .#.....#..##.#.##...#..##..##.#
 ##....#.##..#..#.....#...##....
@@ -122,46 +130,46 @@ Note the perfectly integrated symmetries and optimized boundary caps dynamically
 ....##.##.#.#...#..#..####.#...
 ...#..#..#.####.#.##.#.#...#...
 ....#..#.#.....#.#...#.....###.
-.###.##.#..###.#..##.#........#
+.####.##.#.###.#..##.#........#
 #....#..#.##..#.#.#..#.##....#.
 #.##..#.#.....#.#..##.#.#...#..
 .##.##..#.##...##.....#....#...
 ........##.#..........##...##..
 ```
 
-### $32 \times 32$ Record Density Connected Still Life (436 cells)
+### $32 \times 32$ Record Density Connected Still Life (506 cells)
 Note the perfectly integrated symmetries and optimized boundary caps dynamically shaped by Z3 VLNS:
 ```
-...##.....##....##.##...##.##.#.
-..#..#..#..#....#.##.#.#.##.##.#
-.#..##..##.#.##.#....#.#.......#
-.###..##..#..#.#.####.#.#####.#.
-.....#..#..##..#.#..#.#.#...#.##
-.#####.#.##..###..#.#.#..#.#..#.
-.#.....#....#...###.#.##.#.##..#
-..#.##..####.##.....#..#.#..#.##
-#.##.##.#..#...##...##.#.##...#.
-##......#..#.##..#.....#.#....#.
-...###.#.###..#..#######..###.##
-....#.##....#..##.......##..#.#.
-#.#......###.##..#.####..#....#.
-##.######..#.#..##.#...##....#..
-...#.....#.#.#...#.#..#.....#...
-###..####..#.#.#....###....#....
-#..##...#.##.##.####......#.....
-..#..##.#..#....#...###...#.#.#.
-.##.#..#.#.#.##....#..###.#.##.#
-..#.##...#..#.##..#.#....#.#...#
-..#...###.#.#....#.#.##..#..#.#.
-...###..#..##.##.#...#.#.##.##..
-......#.#.....#.##..#..#..#.....
-.######.##....#...###.##..#.##..
-#......#..#..##.##...#..##.#.#..
-##..##.#.##..#..#..#..#.#..#..##
-..#..##..#....#.#.#####.#.##...#
-..##.....#.#...#.#......#.#...#.
-##..#####.#####..#.######.#...##
-.#..#...#......##.#.#.....##...#
-#......#..##..#...#...##.#....#.
-##......##.#..##.##..##.##....##
+##.##.##.##.##.#.##.##.##.#..##.
+.#.#...#.#.##.###.#.#...#.####.#
+.#.#.##..#........#.#.##.......#
+##.#..#.#.########..##.#.####.#.
+#..#.#..#.#......#.#...#.#..#.##
+.#.#.####..#####.#.#####..#.#..#
+##.#.....#.#...#.#......#.#.#.#.
+.#.#######..##.#.########.#.#.##
+#.........#.#..#..........#.#.#.
+####.######.#..#######.##.#.#.#.
+...#.#......###......#.#.#.##.##
+##.#.#.#####...#####.#.#.#....#.
+#..#.#.#.....##....#.#.#.####..#
+.#.#.#..#####.#.##.#.#.#....####
+##.#.##.#...#.#.#.##.#.#.##.....
+#..#.#..#.#.#.#.#....#.#.#.##.##
+.###..##.#.##.#.######.#.#..#.#.
+....##...#....#.......##.##.#..#
+.###..###.####.######....#..####
+#...##..#.#..#.#....####.#.#....
+##.#..#.#.#..#..###....#.#.#####
+.#.##.#.#.###.#.#..####..##....#
+.#.#..#.##...##..#.#...##...#.#.
+##.#.##....#...#.#..###..#####..
+..#.#..#########.###...#.#......
+##..#.#..............#.#.#.#####
+.#.#..#################.#.##...#
+.#.##...................#.....#.
+##...####################.##..##
+.#.##....................#.#...#
+#..#..##.########.###.##.#....#.
+##..##.##.#..#..##.#.##.##....##
 ```
