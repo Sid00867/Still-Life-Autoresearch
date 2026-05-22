@@ -1,0 +1,14 @@
+# Meta-Reflection Log - Autonomous Research Agent
+
+## Performance Table
+| n  | n²   | Unconstrained upper bound | Your best | Gap to upper |
+|----|------|--------------------------|-----------|--------------|
+| 17 | 289  | 153 (52.9%)              | —         | —            |
+| 19 | 361  | 190 (52.6%)              | —         | —            |
+| 20 | 400  | 211 (52.8%)              | —         | —            |
+| 21 | 441  | 232 (52.6%)              | —         | —            |
+| 31 | 961  | 498 (51.8%)              | —         | —            |
+| 32 | 1024 | 531 (51.9%)              | —         | —            |
+
+## Log of Periodic Reflection Entries
+- **2026-05-22 20:40 (Start of Run)**: Setting up autonomous research environment. Initiated git branch, created results.tsv and meta_log.txt. Ready to start literature survey and designing solvers.
