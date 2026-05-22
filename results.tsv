@@ -9,6 +9,7 @@ run_id	n	live_cells	density	method_class	variant	status	notes
 10	31	305	31.74%	C	Z3-core_frozen	keep	Best connected still life found: 305 cells.
 11	32	368	35.94%	C	Z3-core_frozen	keep	Best connected still life found: 368 cells.
 12	32	428	41.80%	D	Z3-sliding-VLNS	keep	Shattered records using sliding window Z3 VLNS: 428 cells.
+13	31	374	38.92%	D	Z3-sliding-VLNS	keep	Shattered records using sliding window Z3 VLNS: 374 cells.
 
 
 
