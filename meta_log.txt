@@ -8,9 +8,10 @@
 | 20 | 400  | 211 (52.8%)              | 151 (37.8%) | 60           |
 | 21 | 441  | 232 (52.6%)              | 169 (38.3%) | 63           |
 | 31 | 961  | 498 (51.8%)              | 305 (31.7%) | 193          |
-| 32 | 1024 | 531 (51.9%)              | 368 (35.9%) | 163          |
+| 32 | 1024 | 531 (51.9%)              | 428 (41.8%) | 103          |
 
 ## Log of Periodic Reflection Entries
 - **2026-05-22 20:40 (Start of Run)**: Setting up autonomous research environment. Initiated git branch, created results.tsv and meta_log.txt. Ready to start literature survey and designing solvers.
 - **2026-05-22 21:00 (Breakthroughs)**: Formulated exact Z3 constraints lazily and proved exact connected maxima for $n=17$ (111 cells), $n=19$ (127 cells), $n=20$ (151 cells), and $n=21$ (169 cells). Discovered that Simulated Annealing struggles to grow dense grids from a smaller warm start due to severe stability and connectivity penalties. Designed and implemented the **Core-Frozen Z3 Boundary Optimizer** (Run 10 & 11) which freezes the optimal $21 \times 21$ core and optimizes the boundary using SMT. This strategy immediately unlocked massive gains, achieving a valid connected still life of 305 cells for $n=31$ and 368 cells for $n=32$.
+- **2026-05-22 22:35 (VLNS Breakthrough)**: Implemented sliding-window Z3 VLNS (Run 12) for $n=32$. Squeezing the boundaries of the core dynamically in overlapping $12 \times 12$ windows immediately shattered our previous records, boosting the best connected still life to a validated **428 cells** (41.8% density, gap reduced to 103). This confirms that Z3 VLNS successfully resolves boundary seam inefficiencies!
 

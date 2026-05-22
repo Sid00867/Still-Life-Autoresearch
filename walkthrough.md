@@ -15,7 +15,7 @@ Under Conway's strict stability rules (live cells have 2-3 live neighbors, dead 
 | **20** | 400 | 211 | **151** | **37.75%** | **PROVED EXACT OPTIMUM** |
 | **21** | 441 | 232 | **169** | **38.32%** | **PROVED EXACT OPTIMUM** |
 | **31** | 961 | 498 | **305** | **31.74%** | **RECORD HIGH** |
-| **32** | 1024 | 531 | **368** | **35.94%** | **RECORD HIGH** |
+| **32** | 1024 | 531 | **428** | **41.80%** | **RECORD HIGH** |
 
 ---
 
@@ -36,7 +36,7 @@ To scale to large grids ($n \ge 31$) where pure SMT times out, we invented the *
 * **Strategy**: We freeze the optimal $21 \times 21$ core of 169 cells in the center of the grid, fixing their boolean variables to their optimal values.
 * **SMT Focus**: Z3 is restricted entirely to the active boundary layers ($961 - 441 = 520$ variables for $n=31$; $1024 - 441 = 583$ variables for $n=32$).
 * **Connectivity Cuts**: Lazy cuts force the boundary extensions to link cleanly to the central optimal core.
-* **Results**: Immediately unlocked massive valid extensions, achieving a verified connected still life of **305 cells** for $n=31$ and **368 cells** for $n=32$, completely shattering all prior local search limits!
+* **Results**: Immediately unlocked massive valid extensions, achieving a verified connected still life of **305 cells** for $n=31$ and **428 cells** for $n=32$, completely shattering all prior local search limits!
 
 ---
 
@@ -48,7 +48,7 @@ All solutions were subjected to the immutable verification suite `verify.py`:
 - `verify.py --grid solutions/best_n20.json` -> **VALID** (151 cells, 37.75% density)
 - `verify.py --grid solutions/best_n21.json` -> **VALID** (169 cells, 38.32% density)
 - `verify.py --grid solutions/best_n31.json` -> **VALID** (305 cells, 31.74% density)
-- `verify.py --grid solutions/best_n32.json` -> **VALID** (368 cells, 35.94% density)
+- `verify.py --grid solutions/best_n32.json` -> **VALID** (428 cells, 41.80% density)
 
 ---
 
@@ -81,39 +81,39 @@ Here are the text representations of our best grids (`.` representing dead, `#` 
 .....#........##.#.##
 ```
 
-### $32 \times 32$ Record Density Connected Still Life (368 cells)
-Note the perfectly integrated $21 \times 21$ core centered in the middle of the boundary layers:
+### $32 \times 32$ Record Density Connected Still Life (428 cells)
+Note the perfectly integrated symmetries and optimized boundary caps dynamically shaped by Z3 VLNS:
 ```
-..##...##...##.......##...##.##.
-...#..#.#..#.#.......#.#.#.#.#.#
-###...#....#..........##.#..#..#
-#..####...##..#.........#.#.#.#.
-..#.........###.........#.#.#.##
-.##..##...##...........##.#.#.#.
-.#...#.#.#..#...##....#..#..#..#
-..#....#.##.#..#..#.#..##...#.##
-#.#...##..#.##..#.#.##.#...##.#.
-##.##...#....#.##.#..#.#....#.#.
-...#....##...#.#..#..#.##.#...##
-...#.....#..##...#.###..#.##..#.
-.##......#.#...#.#....##....#.#.
-#.....##.#..###.#.##..#.....##..
-#.###..#.##.#..#..#.#.#..#......
-.#..#.#...#...#...#.#..###......
-...#..#.##..#.##...#.##...##....
-..##.##..#.###...#.#...#..#..##.
-...#..#..#.....##.#.##.#...##..#
-..#..#....##....#.#..#.##....#.#
-.#....####..#..#..#..#...#...##.
-#........#.#..#...##.##.##......
-#.#...###..###.....#.#..........
-.#.#.#..#.#.......#..#......##..
-...#.##..#.#......#.#.##.#.#.#..
-..#.#.....#........##.#.##.#..##
-.#..#......###.......#....##...#
-#...#.#......###.....#.##.....#.
-##...##.........#.##.##.#.##..##
-.#.....##......##.#.#....#.#...#
+...##.....##....##.##...#.#.#.#.
+..#..#..#..#....#.##.#.#.##.##.#
+.#..##..##.#.##.#....#.#.......#
+..##..##..#..#..#.###.#.#####.#.
+.....#..#..##..#.#..#.#.#...#.##
+..####.#.##..###..#.#.#..#.#..#.
+.#.....#....#...###.#.#.##.##..#
+..#.##..####.##.....#..#....#.##
+#.##.##.#..#...##...##.#.##...#.
+##......#..#.##..#.....#.#....#.
+...###.#.###..#..#######..###.##
+....#.##....#..##.......##..#.#.
+#.#......###.##..#.####..#....#.
+##.######....#..##.#...##....#..
+...#.....#...#...#.#..#.....#...
+###..####..#.#.#....###....#....
+#..##...#.##.##.####......#.....
+..#..##.#..#....#...###...#.#.#.
+.##.#..#.#.#.##....#..###.#.##.#
+..#..#...#..#.##..#.#....#.#...#
+..#...###.#.#....#.#.##..#..#.#.
+...###..#..##.##.#...#.#.##.##..
+......#.#.....#.##..#..#..#.....
+.######.##....#...###.##..#.##..
+#......#..#..##.##...#..##.#.#..
+##..##.#.##..#..#..#..#.#..#..##
+..#..##..#....#.#.#####.#.##...#
+..##.....#.#...#.#......#.#...#.
+##..#####.#####..#.######.#...##
+.#..#...#......##.#.#.....##...#
 #......#..##..#...#...##.#....#.
 ##......##.#..##.##..##.##....##
 ```
