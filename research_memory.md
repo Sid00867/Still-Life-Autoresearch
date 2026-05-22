@@ -1,7 +1,7 @@
 # Research Memory — Connected Maximum-Density Still Life
 
 ## Last Updated
-2026-05-22T22:45:00Z - run_13
+2026-05-22T22:50:00Z - run_14
 
 ## Current Best Results
 | n  | best_live_cells | density% | method | run_id | gap_to_upper |
@@ -11,7 +11,7 @@
 | 20 | 151             | 37.75%   | C-Z3-lazy | 6      | 60           |
 | 21 | 169             | 38.32%   | C-Z3-lazy | 7      | 63           |
 | 31 | 374             | 38.92%   | D-VLNS-sliding | 13     | 124          |
-| 32 | 428             | 41.80%   | D-VLNS-sliding | 12     | 103         |
+| 32 | 436             | 42.58%   | D-VLNS-ring   | 14     | 95           |
 
 ## What Has Been Tried (method × n matrix)
 | Method Variant | n=17 | n=19 | n=20 | n=21 | n=31 | n=32 |
@@ -21,25 +21,26 @@
 | Z3-lazy (C)    | 111  | 127  | 151  | 169  | timeout | timeout |
 | Z3-core_frozen-21 (C/D) | — | —    | —    | —    | 305  | 368  |
 | Z3-sliding-VLNS (D)    | — | —    | —    | —    | 374  | 428  |
+| Z3-ring-VLNS (D)       | — | —    | —    | —    | —    | 436  |
 
 ## What Definitively Did Not Work
 * **Simulated Annealing from Random / Beehive Seeds (Class A)**: Plateaued at 0 valid cells because the severe joint stability + connectivity constraints create an insurmountable energy barrier. Any random cell flip immediately disconnects or destabilizes the grid, leading to rejection.
 * **Pure Z3 SMT (Class C)**: Times out (>600s) for $n \ge 31$ due to the massive search space ($2^{961}$ and $2^{1024}$ states).
 
 ## What Is Currently Promising
+* **Z3 Concentric Ring VLNS (Class D)**: Sweeping concentric rings of width 1 starting from the outer boundary and moving inwards resolves interface and edge seams perfectly in under a second per ring. Immediately boosted $n=32$ from 428 cells to 436 cells!
 * **Z3 Sliding-Window VLNS (Class D)**: Optimizing overlapping $12 \times 12$ windows on an existing grid iteratively with Z3 escapes rigid prior shapes, immediately jumping $n=32$ to 428 cells and $n=31$ to 374 cells! This is the most promising optimization tool for large grids.
-* **Ring / Boundary VLNS**: Allowing Z3 to modify cells in targeted ring structures or boundary bands to smooth transition seams between core structure and edge boundaries.
 
 ## Literature — Papers Read and Key Findings
 * **Chu & Stuckey 2012 (AIJ)**: Formulated the unconstrained Maximum-Density Still Life problem using ILP and SAT with wastage reformulations, proving exact unconstrained optima for $n \le 20$.
 * **Elkies 1998**: Proved mathematical upper bounds for maximum density (maximum asymptotic density of still life is $1/2$).
 
 ## Novel Ideas and Creative Directions
-* **[TRIED] [solver_12.py / solver_13.py] Concentric Band / Overlapping Subgrid VLNS**: Run Z3 iteratively on small active windows (e.g., sliding $12 \times 12$ or concentric rings) of the current best solutions. Proved extremely successful on both $n=32$ (+60 cells) and $n=31$ (+69 cells).
+* **[TRIED] [solver_14.py] Concentric Ring VLNS**: Run Z3 iteratively on thin, concentric square layers (width 1) of the best solutions. Incredibly fast (0.1s - 0.3s per step) and found 6 consecutive improvements on $n=32$ in seconds, boosting cells to 436. Ready to apply to $n=31$.
 
 ## Idea Backlog (prioritized)
-1. **run_14** | n=32 | Z3 ring VLNS | Warm start from best_n32.json (428 cells), sweep with ring masks to optimize boundary seams. (Est. yield: +5 cells)
-2. **run_15** | n=31 | Z3 ring VLNS | Warm start from best_n31.json (374 cells), sweep with ring masks to optimize boundary seams. (Est. yield: +5 cells)
+1. **run_15** | n=31 | Z3 ring VLNS | Warm start from best_n31.json (374 cells), sweep with ring masks of width 1 to optimize boundary seams. (Est. yield: +10 cells)
+2. **run_16** | n=32 | Z3 multi-mask VLNS | Warm start from best_n32.json (436 cells), sweep with randomized block or sector masks to capture multi-block boundary mutations. (Est. yield: +3 cells)
 
 ## Structural Patterns Observed
 * **Periodic Blocks**: The inner cores consist of dense arrangements of $2 \times 2$ blocks connected by stable $3$-cell bridges.

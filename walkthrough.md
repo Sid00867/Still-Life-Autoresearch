@@ -15,7 +15,7 @@ Under Conway's strict stability rules (live cells have 2-3 live neighbors, dead 
 | **20** | 400 | 211 | **151** | **37.75%** | **PROVED EXACT OPTIMUM** |
 | **21** | 441 | 232 | **169** | **38.32%** | **PROVED EXACT OPTIMUM** |
 | **31** | 961 | 498 | **374** | **38.92%** | **RECORD HIGH** |
-| **32** | 1024 | 531 | **428** | **41.80%** | **RECORD HIGH** |
+| **32** | 1024 | 531 | **436** | **42.58%** | **RECORD HIGH** |
 
 ---
 
@@ -45,6 +45,11 @@ To overcome the rigid seam constraints of a frozen core, we implemented a **Very
   - **$n=32$**: Jumped from 368 to **428 cells** (41.80% density).
   - **$n=31$**: Jumped from 305 to **374 cells** (38.92% density).
 
+### Class D: Z3 Concentric Ring VLNS (Run 14)
+To smooth out interface and edge seams at a fine-grained level, we designed a **Concentric Ring VLNS** solver (`solvers/solver_14.py`).
+* **Strategy**: We compute concentric square rings of width 1 starting from the outer boundary and sweeping inwards. Because the active variable count is extremely small (28 to 124 variables per ring), Z3 optimizes them exactly and instantly (under 0.3 seconds per ring).
+* **Results**: Boosted $n=32$ from 428 cells to **436 cells** (42.58% density) in under 15 seconds!
+
 ---
 
 ## 3. Validation Results
@@ -55,7 +60,7 @@ All solutions were subjected to the immutable verification suite `verify.py`:
 - `verify.py --grid solutions/best_n20.json` -> **VALID** (151 cells, 37.75% density)
 - `verify.py --grid solutions/best_n21.json` -> **VALID** (169 cells, 38.32% density)
 - `verify.py --grid solutions/best_n31.json` -> **VALID** (374 cells, 38.92% density)
-- `verify.py --grid solutions/best_n32.json` -> **VALID** (428 cells, 41.80% density)
+- `verify.py --grid solutions/best_n32.json` -> **VALID** (436 cells, 42.58% density)
 
 ---
 
@@ -103,7 +108,7 @@ Note the perfectly integrated symmetries and optimized boundary caps dynamically
 ...###..#......#...#...#.#.###.
 .##...#..###.#..#...##.#..#..#.
 ..#.#.###..#.##.#....#.##.#....
-.#..##...#.#.#..#.#..#..#.##...
+. #..##...#.#.#..#.#..#..#.##...
 #.##...#.#.#.#.#..###.##..#..##
 #....##.##.#.#.###....#...#...#
 .####.#.....#.#....##.#....###.
@@ -124,29 +129,29 @@ Note the perfectly integrated symmetries and optimized boundary caps dynamically
 ........##.#..........##...##..
 ```
 
-### $32 \times 32$ Record Density Connected Still Life (428 cells)
+### $32 \times 32$ Record Density Connected Still Life (436 cells)
 Note the perfectly integrated symmetries and optimized boundary caps dynamically shaped by Z3 VLNS:
 ```
-...##.....##....##.##...#.#.#.#.
+...##.....##....##.##...##.##.#.
 ..#..#..#..#....#.##.#.#.##.##.#
 .#..##..##.#.##.#....#.#.......#
-...##..##..#..#..#.###.#.#####.#.
+.###..##..#..#.#.####.#.#####.#.
 .....#..#..##..#.#..#.#.#...#.##
-..####.#.##..###..#.#.#..#.#..#.
-.#.....#....#...###.#.#.##.##..#
-..#.##..####.##.....#..#....#.##
+.#####.#.##..###..#.#.#..#.#..#.
+.#.....#....#...###.#.##.#.##..#
+..#.##..####.##.....#..#.#..#.##
 #.##.##.#..#...##...##.#.##...#.
 ##......#..#.##..#.....#.#....#.
 ...###.#.###..#..#######..###.##
 ....#.##....#..##.......##..#.#.
 #.#......###.##..#.####..#....#.
-##.######....#..##.#...##....#..
-...#.....#...#...#.#..#.....#...
+##.######..#.#..##.#...##....#..
+...#.....#.#.#...#.#..#.....#...
 ###..####..#.#.#....###....#....
 #..##...#.##.##.####......#.....
 ..#..##.#..#....#...###...#.#.#.
 .##.#..#.#.#.##....#..###.#.##.#
-..#..#...#..#.##..#.#....#.#...#
+..#.##...#..#.##..#.#....#.#...#
 ..#...###.#.#....#.#.##..#..#.#.
 ...###..#..##.##.#...#.#.##.##..
 ......#.#.....#.##..#..#..#.....
