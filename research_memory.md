@@ -1,7 +1,7 @@
 # Research Memory — Connected Maximum-Density Still Life
 
 ## Last Updated
-2026-05-23T16:30:00Z - run_21
+2026-05-23T16:40:00Z - run_22
 
 ## Current Best Results
 | n  | best_live_cells | density% | method | run_id | gap_to_upper |
@@ -10,7 +10,7 @@
 | 19 | 127             | 35.18%   | C-Z3-lazy | 5      | 63           |
 | 20 | 151             | 37.75%   | C-Z3-lazy | 6      | 60           |
 | 21 | 169             | 38.32%   | C-Z3-lazy | 7      | 63           |
-| 31 | 479             | 49.84%   | D-VLNS-multi-mask | 20     | 19           |
+| 31 | 480             | 49.95%   | D-VLNS-ring       | 22     | 18           |
 | 32 | 518             | 50.59%   | D-VLNS-multi-mask | 21     | 13           |
 
 ## What Has Been Tried (method × n matrix)
@@ -21,7 +21,7 @@
 | Z3-lazy (C)    | 111  | 127  | 151  | 169  | timeout | timeout |
 | Z3-core_frozen-21 (C/D) | — | —    | —    | —    | 305  | 368  |
 | Z3-sliding-VLNS (D)    | — | —    | —    | —    | 374  | 428  |
-| Z3-ring-VLNS (D)       | — | —    | —    | —    | 376  | 436  |
+| Z3-ring-VLNS (D)       | — | —    | —    | —    | 480  | 436  |
 | Z3-multi-mask-VLNS (D) | — | —    | —    | —    | 479  | 518  |
 | Z3-sectors-VLNS (D)    | — | —    | —    | —    | 468  | 506  |
 
@@ -43,9 +43,9 @@
 * **[TRIED] [solver_14.py / solver_15.py] Concentric Ring VLNS**: Run Z3 iteratively on thin, concentric square layers (width 1) of the best solutions. Sweeping concentric rings was a massive success, boosting $n=32$ to 436 and $n=31$ to 376.
 
 ## Idea Backlog (prioritized)
-1. **run_22** | n=31 | Z3 Concentric Ring VLNS (Width 2) | Warm start from best_n31.json (479 cells), run concentric ring Z3 VLNS with ring_width=2 starting from the outer boundary and moving inwards to perform deeper edge/seam optimizations. Apply the 50-iteration plateau rule. (Est. yield: +5 cells)
-2. **run_23** | n=32 | Z3 Concentric Ring VLNS (Width 2) | Warm start from best_n32.json (518 cells), run concentric ring Z3 VLNS with ring_width=2 starting from the outer boundary and moving inwards to perform deeper edge/seam optimizations. Apply the 50-iteration plateau rule. (Est. yield: +3 cells)
-3. **run_24** | n=31 | Z3 Sliding-Window VLNS (Width 14) | Warm start from best_n31.json (479 cells), run Z3 sliding-window VLNS with a larger window size of W=14 to perform larger local contiguous modifications. Apply the 50-iteration plateau rule. (Est. yield: +3 cells)
+1. **run_23** | n=32 | Z3 Concentric Ring VLNS (Width 2) | Warm start from best_n32.json (518 cells), run concentric ring Z3 VLNS with ring_width=2 starting from the outer boundary and moving inwards to perform deeper edge/seam optimizations. Apply the 50-iteration plateau rule. (Est. yield: +3 cells)
+2. **run_24** | n=31 | Z3 Sliding-Window VLNS (Width 14) | Warm start from best_n31.json (480 cells), run Z3 sliding-window VLNS with a larger window size of W=14 to perform larger local contiguous modifications. Apply the 50-iteration plateau rule. (Est. yield: +3 cells)
+3. **run_25** | n=32 | Z3 Sliding-Window VLNS (Width 14) | Warm start from best_n32.json (518 cells), run Z3 sliding-window VLNS with W=14 to perform larger local contiguous modifications. Apply the 50-iteration plateau rule. (Est. yield: +2 cells)
 
 ## Structural Patterns Observed
 * **Periodic Blocks**: The inner cores consist of dense arrangements of $2 \times 2$ blocks connected by stable $3$-cell bridges.

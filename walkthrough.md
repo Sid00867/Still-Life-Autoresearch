@@ -14,7 +14,7 @@ Under Conway's strict stability rules (live cells have 2-3 live neighbors, dead 
 | **19** | 361 | 190 | **127** | **35.18%** | **PROVED EXACT OPTIMUM** |
 | **20** | 400 | 211 | **151** | **37.75%** | **PROVED EXACT OPTIMUM** |
 | **21** | 441 | 232 | **169** | **38.32%** | **PROVED EXACT OPTIMUM** |
-| **31** | 961 | 498 | **479** | **49.84%** | **RECORD HIGH** |
+| **31** | 961 | 498 | **480** | **49.95%** | **RECORD HIGH** |
 | **32** | 1024 | 531 | **518** | **50.59%** | **RECORD HIGH** |
 
 ---
@@ -67,7 +67,7 @@ All solutions were subjected to the immutable verification suite `verify.py`:
 - `verify.py --grid solutions/best_n19.json` -> **VALID** (127 cells, 35.18% density)
 - `verify.py --grid solutions/best_n20.json` -> **VALID** (151 cells, 37.75% density)
 - `verify.py --grid solutions/best_n21.json` -> **VALID** (169 cells, 38.32% density)
-- `verify.py --grid solutions/best_n31.json` -> **VALID** (479 cells, 49.84% density)
+- `verify.py --grid solutions/best_n31.json` -> **VALID** (480 cells, 49.95% density)
 - `verify.py --grid solutions/best_n32.json` -> **VALID** (518 cells, 50.59% density)
 
 ---
@@ -101,7 +101,7 @@ Here are the text representations of our best grids (`.` representing dead, `#` 
 .....#........##.#.##
 ```
 
-### $31 \times 31$ Record Density Connected Still Life (479 cells)
+### $31 \times 31$ Record Density Connected Still Life (480 cells)
 Note the perfectly integrated symmetries and optimized boundary caps dynamically shaped by Z3 VLNS:
 ```
 ##.#.#...##.##..##..#.##..##.##
@@ -117,15 +117,15 @@ Note the perfectly integrated symmetries and optimized boundary caps dynamically
 #..#.......#...###...#.#.#.#.#.
 .#.#.######.####..###..#.#.#.##
 ##.#.#....#.#....#...##..#.#..#
-.#.#.#.##...#.##.####..###.#.#.
-#..#.#.#.####.#.#....##...##.##
-####.#.#.#...#..#.###..##.....#
-....#.#.#..#.#.##.#..#.#.#####.
+...#.#.##...#.##.####..###.#.#.
+...#.#.#.####.#.#....##...##.##
+.###.#.#.#...#..#.###..##.....#
+#...#.#.#..#.#.##.#..#.#.#####.
 ###.#.#.#.##.#.#..#.##.#.#.....
-#..#.#.##..#.#..###..#.#..####.
-.#.#.#...##..###...##..###....#
-##.#.####..##...###..##...#####
-...#.....##..###...##..###.....
+...#.#.##..#.#..###..#.#..####.
+##.#.#...##..###...##..###....#
+#..#.####..##...###..##...#####
+.#.#.....##..###...##..###.....
 ##.#.####..#.#..###..#.#..#####
 .#.#.#...###.#.#..#.##..#.#...#
 #..#.#.##....#.##.#...###..#.#.
@@ -133,8 +133,8 @@ Note the perfectly integrated symmetries and optimized boundary caps dynamically
 ....#.#.#.....#.#.....####.#...
 ####.#.#.######.#####.#....####
 #..#.#.#.#..........#.#.###...#
-.##..#.#.#.##.#####.#.#.#..#.#.
-.....##...##.##..#.##.##..##.##
+.#.#.#.#.#.#####.##.#.#.#..#.#.
+##.##...##.#..#.##.##.##..##.##
 ```
 
 ### $32 \times 32$ Record Density Connected Still Life (518 cells)
