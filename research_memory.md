@@ -1,7 +1,7 @@
 # Research Memory — Connected Maximum-Density Still Life
 
 ## Last Updated
-2026-05-22T23:30:00Z - run_16
+2026-05-23T11:00:00Z - run_17
 
 ## Current Best Results
 | n  | best_live_cells | density% | method | run_id | gap_to_upper |
@@ -10,8 +10,8 @@
 | 19 | 127             | 35.18%   | C-Z3-lazy | 5      | 63           |
 | 20 | 151             | 37.75%   | C-Z3-lazy | 6      | 60           |
 | 21 | 169             | 38.32%   | C-Z3-lazy | 7      | 63           |
-| 31 | 376             | 39.13%   | D-VLNS-ring   | 15     | 122          |
-| 32 | 506             | 49.41%   | D-VLNS-multi-mask | 16 | 25           |
+| 31 | 467             | 48.60%   | D-VLNS-multi-mask | 17     | 31           |
+| 32 | 506             | 49.41%   | D-VLNS-multi-mask | 16     | 25           |
 
 ## What Has Been Tried (method × n matrix)
 | Method Variant | n=17 | n=19 | n=20 | n=21 | n=31 | n=32 |
@@ -22,7 +22,7 @@
 | Z3-core_frozen-21 (C/D) | — | —    | —    | —    | 305  | 368  |
 | Z3-sliding-VLNS (D)    | — | —    | —    | —    | 374  | 428  |
 | Z3-ring-VLNS (D)       | — | —    | —    | —    | 376  | 436  |
-| Z3-multi-mask-VLNS (D) | — | —    | —    | —    | running | 506  |
+| Z3-multi-mask-VLNS (D) | — | —    | —    | —    | 467  | 506  |
 
 ## What Definitively Did Not Work
 * **Simulated Annealing from Random / Beehive Seeds (Class A)**: Plateaued at 0 valid cells because the severe joint stability + connectivity constraints create an insurmountable energy barrier. Any random cell flip immediately disconnects or destabilizes the grid, leading to rejection.
@@ -42,9 +42,9 @@
 * **[TRIED] [solver_14.py / solver_15.py] Concentric Ring VLNS**: Run Z3 iteratively on thin, concentric square layers (width 1) of the best solutions. Sweeping concentric rings was a massive success, boosting $n=32$ to 436 and $n=31$ to 376.
 
 ## Idea Backlog (prioritized)
-1. **run_17** | n=31 | Z3 multi-mask VLNS | Warm start from best_n31.json (376 cells), sweep with randomized block or sector masks to capture multi-block boundary mutations. (Est. yield: +40 cells, currently running!)
-2. **run_18** | n=32 | Z3 sector/quadrant VLNS | Warm start from best_n32.json (506 cells), sweep with overlapping quadrants, diagonal wedges, and horizontal/vertical bands (sectors mode) to do larger, structured sweeps. (Est. yield: +5 cells)
-3. **run_19** | n=31 | Z3 sector/quadrant VLNS | Warm start from best_n31.json (climbing in Run 17), sweep with overlapping quadrants, diagonal wedges, and horizontal/vertical bands to do larger, structured sweeps. (Est. yield: +5 cells)
+1. **run_18** | n=32 | Z3 sector/quadrant VLNS | Warm start from best_n32.json (506 cells), sweep with overlapping quadrants, diagonal wedges, and horizontal/vertical bands (sectors mode) to do larger, structured sweeps. (Est. yield: +5 cells)
+2. **run_19** | n=31 | Z3 sector/quadrant VLNS | Warm start from best_n31.json (467 cells), sweep with overlapping quadrants, diagonal wedges, and horizontal/vertical bands (sectors mode) to do larger, structured sweeps. (Est. yield: +5 cells)
+3. **run_20** | n=31 | Z3 multi-mask VLNS (Longer) | Run another randomized multi-mask Z3 VLNS on n=31 with larger portfolio, max_iters=250 and timeout=60 to squeeze out the remaining 31-cell gap. (Est. yield: +10 cells)
 
 ## Structural Patterns Observed
 * **Periodic Blocks**: The inner cores consist of dense arrangements of $2 \times 2$ blocks connected by stable $3$-cell bridges.

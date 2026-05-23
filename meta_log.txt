@@ -7,7 +7,7 @@
 | 19 | 361  | 190 (52.6%)              | 127 (35.2%) | 63           |
 | 20 | 400  | 211 (52.8%)              | 151 (37.8%) | 60           |
 | 21 | 441  | 232 (52.6%)              | 169 (38.3%) | 63           |
-| 31 | 961  | 498 (51.8%)              | 376 (39.1%) | 122          |
+| 31 | 961  | 498 (51.8%)              | 467 (48.6%) | 31           |
 | 32 | 1024 | 531 (51.9%)              | 506 (49.4%) | 25           |
 
 ## Log of Periodic Reflection Entries
@@ -18,4 +18,4 @@
 - **2026-05-22 22:50 (Run 14 Breakthrough)**: Developed Concentric Ring Z3 VLNS with width 1. Concentric square rings of width 1 starting from the boundaries and sweeping inwards have incredibly low variables and are highly tractable. Run 14 on $n=32$ warm-starting from 428 cells successfully found a sequence of improvements (429, 431, 432, 434, 435, 436) in under 15 seconds, lifting the final best to a verified **436 cells** (42.58% density, gap to unconstrained optimum reduced to 95)! This proves that ring VLNS is incredibly effective at smoothing out edge boundary interface seams.
 - **2026-05-22 22:55 (Run 15 Breakthrough)**: Ran Concentric Ring Z3 VLNS with width 1 on $n=31$ warm-starting from 374 cells. It successfully found another set of boundary optimizations in Iteration 7 (375 cells) and Iteration 15 (376 cells) in seconds, lifting the final best to a verified **376 cells** (39.13% density, gap reduced to 122)! Concentric square rings of width 1 sweep and smooth boundary seams brilliantly and efficiently across both grid sizes.
 - **2026-05-22 23:30 (Run 16 Breakthrough)**: Designed and executed the **Randomized Multi-Mask Z3 VLNS** (Run 16) with 150 iterations on $n=32$, warm-starting from 436 cells. By generating overlapping random block masks of sizes 6x6 to 14x14, we allowed multi-block boundary mutations to break concentric ring and sliding-window local optima. This strategy was an absolute, historic triumph! It found a long sequence of improvements, lifting the best connected still life to an astonishing **506 cells** (49.41% density, gap to unconstrained upper bound reduced to a tiny 25 cells)!
-
+- **2026-05-23 11:00 (Run 17 Breakthrough)**: Executed the **Randomized Multi-Mask Z3 VLNS** (Run 17) with 150 iterations on $n=31$, warm-starting from 376 cells. The multi-block mutation approach succeeded spectacularly, finding a massive sequence of improvements (419, 420, 421, 422, 423, 425, 426, 427, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467) and lifting the final best to a verified **467 cells** (48.60% density, gap to unconstrained upper bound reduced to just 31 cells)! This further solidifies multi-mask VLNS as an extremely powerful optimization method for maximum density still lifes.
