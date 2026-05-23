@@ -14,7 +14,7 @@ Under Conway's strict stability rules (live cells have 2-3 live neighbors, dead 
 | **19** | 361 | 190 | **127** | **35.18%** | **PROVED EXACT OPTIMUM** |
 | **20** | 400 | 211 | **151** | **37.75%** | **PROVED EXACT OPTIMUM** |
 | **21** | 441 | 232 | **169** | **38.32%** | **PROVED EXACT OPTIMUM** |
-| **31** | 961 | 498 | **467** | **48.60%** | **RECORD HIGH** |
+| **31** | 961 | 498 | **468** | **48.70%** | **RECORD HIGH** |
 | **32** | 1024 | 531 | **506** | **49.41%** | **RECORD HIGH** |
 
 ---
@@ -67,7 +67,7 @@ All solutions were subjected to the immutable verification suite `verify.py`:
 - `verify.py --grid solutions/best_n19.json` -> **VALID** (127 cells, 35.18% density)
 - `verify.py --grid solutions/best_n20.json` -> **VALID** (151 cells, 37.75% density)
 - `verify.py --grid solutions/best_n21.json` -> **VALID** (169 cells, 38.32% density)
-- `verify.py --grid solutions/best_n31.json` -> **VALID** (467 cells, 48.60% density)
+- `verify.py --grid solutions/best_n31.json` -> **VALID** (468 cells, 48.70% density)
 - `verify.py --grid solutions/best_n32.json` -> **VALID** (506 cells, 49.41% density)
 
 ---
@@ -101,19 +101,19 @@ Here are the text representations of our best grids (`.` representing dead, `#` 
 .....#........##.#.##
 ```
 
-### $31 \times 31$ Record Density Connected Still Life (467 cells)
+### $31 \times 31$ Record Density Connected Still Life (468 cells)
 Note the perfectly integrated symmetries and optimized boundary caps dynamically shaped by Z3 VLNS:
 ```
-........#...##.##.##.##.#.##...
-##..##.#.#.#.##.##.#.#.##.#.#..
-.#...##.#.##.......#.#....#.#..
-.#.#....#...#.####.#.#####.#.##
-..#.####.##.#.#..#.##......#.#.
-...#...#.#.##..#.#....######..#
-#...##.#.#...###.####.#.....###
-####..##..###...#...#.#.####...
-....#...##...##.#.#...#.#...###
-####.###..###..#.######.#.##..#
+##.#.#..#..#..#..#..#.#...##.##
+#.##.#######..########.#.#.#.#.
+....#.......##.........#.#.#.#.
+.##...#.#..#..###..##.#.#..#.##
+#.######.#..#...####.##..###.#.
+#........###.##........##.....#
+.####.###...#..########...#####
+....#.#..##.#.#.....#...##.....
+.##.#..#.#..#.#####...##.#.####
+#.#.#.##..###.....####.#.#.#..#
 #..#.#..##...#.#.......#.#.#.#.
 .##..#.#..####.#######.#.#.#.##
 ..#.##.###....#......#.#.#.#..#
