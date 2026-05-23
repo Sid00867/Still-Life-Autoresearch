@@ -1,7 +1,7 @@
 # Research Memory — Connected Maximum-Density Still Life
 
 ## Last Updated
-2026-05-23T12:00:00Z - run_19
+2026-05-23T14:25:00Z - run_20
 
 ## Current Best Results
 | n  | best_live_cells | density% | method | run_id | gap_to_upper |
@@ -10,7 +10,7 @@
 | 19 | 127             | 35.18%   | C-Z3-lazy | 5      | 63           |
 | 20 | 151             | 37.75%   | C-Z3-lazy | 6      | 60           |
 | 21 | 169             | 38.32%   | C-Z3-lazy | 7      | 63           |
-| 31 | 468             | 48.70%   | D-VLNS-sectors    | 19     | 30           |
+| 31 | 479             | 49.84%   | D-VLNS-multi-mask | 20     | 19           |
 | 32 | 506             | 49.41%   | D-VLNS-multi-mask | 16     | 25           |
 
 ## What Has Been Tried (method × n matrix)
@@ -22,7 +22,7 @@
 | Z3-core_frozen-21 (C/D) | — | —    | —    | —    | 305  | 368  |
 | Z3-sliding-VLNS (D)    | — | —    | —    | —    | 374  | 428  |
 | Z3-ring-VLNS (D)       | — | —    | —    | —    | 376  | 436  |
-| Z3-multi-mask-VLNS (D) | — | —    | —    | —    | 467  | 506  |
+| Z3-multi-mask-VLNS (D) | — | —    | —    | —    | 479  | 506  |
 | Z3-sectors-VLNS (D)    | — | —    | —    | —    | 468  | 506  |
 
 ## What Definitively Did Not Work
@@ -43,8 +43,9 @@
 * **[TRIED] [solver_14.py / solver_15.py] Concentric Ring VLNS**: Run Z3 iteratively on thin, concentric square layers (width 1) of the best solutions. Sweeping concentric rings was a massive success, boosting $n=32$ to 436 and $n=31$ to 376.
 
 ## Idea Backlog (prioritized)
-1. **run_20** | n=31 | Z3 multi-mask VLNS (Longer) | Warm start from best_n31.json (468 cells), run a highly randomized multi-mask Z3 VLNS with max_iters=300 and timeout=60, using smaller overlapping block masks to squeeze out the remaining 30-cell gap. (Est. yield: +5 cells)
-2. **run_21** | n=32 | Z3 multi-mask VLNS (Longer) | Warm start from best_n32.json (506 cells), run a highly randomized multi-mask Z3 VLNS with max_iters=300 and timeout=60, focusing on local edge modifications to squeeze out the remaining 25-cell gap. (Est. yield: +5 cells)
+1. **run_21** | n=32 | Z3 multi-mask VLNS (Longer) | Warm start from best_n32.json (506 cells), run a highly randomized multi-mask Z3 VLNS with max_iters=300 and timeout=60, using smaller overlapping block masks to squeeze out the remaining 25-cell gap. Apply the 50-iteration plateau rule. (Est. yield: +5 cells)
+2. **run_22** | n=31 | Z3 Concentric Ring VLNS (Width 2) | Warm start from best_n31.json (479 cells), run concentric ring Z3 VLNS with ring_width=2 starting from the outer boundary and moving inwards to perform deeper edge/seam optimizations. (Est. yield: +5 cells)
+3. **run_23** | n=32 | Z3 Concentric Ring VLNS (Width 2) | Warm start from best_n32.json (506 cells), run concentric ring Z3 VLNS with ring_width=2 to optimize edge and boundary interface structures at a deeper level. (Est. yield: +3 cells)
 
 ## Structural Patterns Observed
 * **Periodic Blocks**: The inner cores consist of dense arrangements of $2 \times 2$ blocks connected by stable $3$-cell bridges.

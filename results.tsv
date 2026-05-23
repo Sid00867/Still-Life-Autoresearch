@@ -16,3 +16,4 @@ run_id	n	live_cells	density	method_class	variant	status	notes
 17	31	467	48.60%	D	Z3-multi-mask-VLNS	keep	Shattered records using randomized multi-mask Z3 VLNS: 467 cells.
 18	32	506	49.41%	D	Z3-sectors-VLNS	keep	Optimized overlapping quadrant, band, and wedge sectors: 506 cells.
 19	31	468	48.70%	D	Z3-sectors-VLNS	keep	Optimized overlapping quadrant, band, and wedge sectors: 468 cells.
+20	31	479	49.84%	D	Z3-multi-mask-VLNS	keep	Shattered records using randomized multi-mask Z3 VLNS: 479 cells.
