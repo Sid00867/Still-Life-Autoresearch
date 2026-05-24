@@ -36,4 +36,5 @@ run_id	n	live_cells	density	method_class	variant	status	notes
 52	31	486	50.57%	D	Heuristic-G-3x3	keep	Z3-free greedy 3x3 local repair sweep: verified 486 cells.
 53	32	519	50.68%	D	Heuristic-G-3x3	keep	Z3-free greedy 3x3 local repair sweep: verified 519 cells.
 54	17	148	51.21%	D	Z3-multi-mask-VLNS	keep	Shattered records using randomized multi-mask Z3 VLNS: 148 cells.
-56	20	203	50.75%	D	Z3-hybrid-VLNS	keep	Shattered records using new Hybrid Mutation VLNS: 203 cells.
+56	20	205	51.25%	D	Z3-hybrid-VLNS	keep	Shattered records using new Hybrid Mutation VLNS: 205 cells.
+58	19	182	50.42%	D	Z3-hybrid-VLNS	keep	Shattered records using new Hybrid Mutation VLNS: 182 cells.

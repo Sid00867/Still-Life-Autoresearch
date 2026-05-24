@@ -225,3 +225,44 @@ Generated 200 active masks for mode random_blocks.
   [k=149] UNSAT or Timeout (60.05s)
 
 [Iteration 70/150] Mask: rand_blk_10x2_188 (Active cells: 176)
+  [k=149] UNSAT or Timeout (60.06s)
+
+[Iteration 71/150] Mask: rand_blk_4x8_124 (Active cells: 105)
+  [k=149] UNSAT or Timeout (0.44s)
+
+[Iteration 72/150] Mask: rand_blk_8x3_110 (Active cells: 125)
+  [k=149] UNSAT or Timeout (27.53s)
+
+[Iteration 73/150] Mask: rand_blk_10x2_83 (Active cells: 110)
+  [k=149] UNSAT or Timeout (48.76s)
+
+[Iteration 74/150] Mask: rand_blk_8x3_162 (Active cells: 150)
+  [k=149] UNSAT or Timeout (60.09s)
+
+[Iteration 75/150] Mask: rand_blk_14x1_170 (Active cells: 196)
+  [k=149] UNSAT or Timeout (60.04s)
+
+[Iteration 76/150] Mask: rand_blk_10x2_79 (Active cells: 158)
+  [k=149] UNSAT or Timeout (60.05s)
+
+[Iteration 77/150] Mask: rand_blk_12x1_190 (Active cells: 144)
+  [k=149] UNSAT or Timeout (60.05s)
+
+[Iteration 78/150] Mask: rand_blk_12x1_140 (Active cells: 144)
+  [k=149] UNSAT or Timeout (60.05s)
+
+[Iteration 79/150] Mask: rand_blk_12x1_172 (Active cells: 144)
+  [k=149] UNSAT or Timeout (60.11s)
+
+[Iteration 80/150] Mask: rand_blk_6x4_50 (Active cells: 90)
+  [k=149] UNSAT or Timeout (0.47s)
+
+[Iteration 81/150] Mask: rand_blk_12x1_126 (Active cells: 144)
+  [k=149] UNSAT or Timeout (60.12s)
+
+[Iteration 82/150] Mask: rand_blk_14x1_95 (Active cells: 196)
+  [k=149] UNSAT or Timeout (60.05s)
+
+[Plateau Rule Triggered] Stopping search at iteration 82 due to 51 iterations without improvement.
+
+Optimization cycle complete. Successfully improved to 148 cells!

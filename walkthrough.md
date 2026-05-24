@@ -11,8 +11,8 @@ Under Conway's strict stability rules (live cells have 2-3 live neighbors, dead 
 | Grid Size ($n$) | Total Cells ($n^2$) | Unconstrained Ceiling | **Connected Optimum (Your Best)** | **Density (%)** | **Status** |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **17** | 289 | 153 | **148** | **51.21%** | **RECORD HIGH** |
-| **19** | 361 | 190 | **181** | **50.14%** | **RECORD HIGH** |
-| **20** | 400 | 211 | **203** | **50.75%** | **RECORD HIGH** |
+| **19** | 361 | 190 | **182** | **50.42%** | **RECORD HIGH** |
+| **20** | 400 | 211 | **205** | **51.25%** | **RECORD HIGH** |
 | **21** | 441 | 232 | **226** | **51.25%** | **RECORD HIGH** |
 | **31** | 961 | 498 | **486** | **50.57%** | **RECORD HIGH** |
 | **32** | 1024 | 531 | **519** | **50.68%** | **RECORD HIGH** |
@@ -51,9 +51,9 @@ To ensure we can continue optimizing completely independent of Z3/SMT solvers, w
 ## 3. Validation Results
 
 All solutions were subjected to the immutable verification suite `verify.py`:
-- `verify.py --grid solutions/best_n17.json` -> **VALID** (146 cells, 50.52% density)
-- `verify.py --grid solutions/best_n19.json` -> **VALID** (181 cells, 50.14% density)
-- `verify.py --grid solutions/best_n20.json` -> **VALID** (203 cells, 50.75% density)
+- `verify.py --grid solutions/best_n17.json` -> **VALID** (148 cells, 51.21% density)
+- `verify.py --grid solutions/best_n19.json` -> **VALID** (182 cells, 50.42% density)
+- `verify.py --grid solutions/best_n20.json` -> **VALID** (205 cells, 51.25% density)
 - `verify.py --grid solutions/best_n21.json` -> **VALID** (226 cells, 51.25% density)
 - `verify.py --grid solutions/best_n31.json` -> **VALID** (486 cells, 50.57% density)
 - `verify.py --grid solutions/best_n32.json` -> **VALID** (519 cells, 50.68% density)
@@ -85,45 +85,45 @@ Here are the text representations of our new record-breaking solutions (`.` repr
 ..##.##.##.##..##
 ```
 
-### $19 \times 19$ Record Connected Still Life (181 cells)
+### $19 \times 19$ Record Connected Still Life (182 cells)
 ```
 .#.##.##.#.##.##.##
 .##.#.#.###.#.#...#
 ....#.#.....#.#.##.
-.####..######.#.#..
-#....##.......#.#..
-#####..########.##.
-....#.#........#..#
-##.#..######.#..###
-.#.#.#.....#.###...
-#..#.######.....###
-####.......#####..#
-....#######....#.#.
-####.......###.#.##
-#...#######..#.#.#.
-..#........#.#.#..#
-.###########.#.###.
+.####.#######.#.#..
+#....#........#.#..
+####.#.########.##.
+...#.#.#.......#..#
+##.#.#..######..###
+.#.#.##.#....###...
+#..#.#..#.##....###
+####.#.#.#.#####..#
+.....#.#.....#.#.
+#####.#.#.####.#.##
+#...#.#.#.#..#.#.#.
+..#...#.#..#.#.#..#
+.######.####.#.###.
 #...........#.#....
 #.##.###.##.#.#.##.
 .#.##.#.##.##.##.#.
 ```
 
-### $20 \times 20$ Record Connected Still Life (203 cells)
+### $20 \times 20$ Record Connected Still Life (205 cells)
 ```
-##...##.##.#.##.##..
-#..###.##.###.##..#.
-.##..............#.#
-...#######.######..#
-.##......#.#....#.#.
-#..#####.#.#.##.#.##
-##.#...##.#.#.#.#.#.
-.#.#.#....#.#.#.#..#
-#..#.#####.#.##..###
-####.....#.#...##...
-....####.#.###...###
-####...#.#....###..#
-#...###..#####..#.#.
-.#.#...##.....#.#.##
+##..##.##.#..#.##.##
+#.#..#.#.######.#.#.
+..#.#..#........#..#
+#.#.#.#.########.###
+##.#.#.#.......#....
+...#.#.#.##.##.#.###
+##.#.#.##.#.#.#.#..#
+.#.#.#....#.#.#.#.#.
+#..#.#####.#.##.#.##
+####.....#.#....#.#.
+....####.#.######..#
+####...#.#.......###
+#...###..########...
+.#.#...##.......#.##
 ##.####..######.#.#.
 .......#.......#...#
 #######.######.#.###

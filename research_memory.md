@@ -7,8 +7,8 @@
 | n  | best_live_cells | density% | method | run_id | gap_to_upper |
 |----|-----------------|----------|--------|--------|--------------|
 | 17 | 148             | 51.21%   | D-VLNS-multi-mask | 54     | 5            |
-| 19 | 181             | 50.14%   | D-VLNS-multi-mask | 35     | 9            |
-| 20 | 203             | 50.75%   | D-HybridVLNS      | 56     | 8            |
+| 19 | 182             | 50.42%   | D-HybridVLNS      | 58     | 8            |
+| 20 | 205             | 51.25%   | D-HybridVLNS      | 56     | 6            |
 | 21 | 226             | 51.25%   | D-VLNS-multi-mask | 37     | 6            |
 | 31 | 486             | 50.57%   | D-VLNS-multi-mask | 27     | 12           |
 | 32 | 519             | 50.68%   | D-VLNS-multi-mask | 26     | 12           |
