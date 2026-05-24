@@ -12,7 +12,7 @@ Under Conway's strict stability rules (live cells have 2-3 live neighbors, dead 
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **17** | 289 | 153 | **148** | **51.21%** | **RECORD HIGH** |
 | **19** | 361 | 190 | **181** | **50.14%** | **RECORD HIGH** |
-| **20** | 400 | 211 | **202** | **50.50%** | **RECORD HIGH** |
+| **20** | 400 | 211 | **203** | **50.75%** | **RECORD HIGH** |
 | **21** | 441 | 232 | **226** | **51.25%** | **RECORD HIGH** |
 | **31** | 961 | 498 | **486** | **50.57%** | **RECORD HIGH** |
 | **32** | 1024 | 531 | **519** | **50.68%** | **RECORD HIGH** |
@@ -53,7 +53,7 @@ To ensure we can continue optimizing completely independent of Z3/SMT solvers, w
 All solutions were subjected to the immutable verification suite `verify.py`:
 - `verify.py --grid solutions/best_n17.json` -> **VALID** (146 cells, 50.52% density)
 - `verify.py --grid solutions/best_n19.json` -> **VALID** (181 cells, 50.14% density)
-- `verify.py --grid solutions/best_n20.json` -> **VALID** (202 cells, 50.50% density)
+- `verify.py --grid solutions/best_n20.json` -> **VALID** (203 cells, 50.75% density)
 - `verify.py --grid solutions/best_n21.json` -> **VALID** (226 cells, 51.25% density)
 - `verify.py --grid solutions/best_n31.json` -> **VALID** (486 cells, 50.57% density)
 - `verify.py --grid solutions/best_n32.json` -> **VALID** (519 cells, 50.68% density)
@@ -108,11 +108,11 @@ Here are the text representations of our new record-breaking solutions (`.` repr
 .#.##.#.##.##.##.#.
 ```
 
-### $20 \times 20$ Record Connected Still Life (202 cells)
+### $20 \times 20$ Record Connected Still Life (203 cells)
 ```
-##.##..#..#.##..#...
-#...########.####...
-.##..............##.
+##...##.##.#.##.##..
+#..###.##.###.##..#.
+.##..............#.#
 ...#######.######..#
 .##......#.#....#.#.
 #..#####.#.#.##.#.##

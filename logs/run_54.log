@@ -204,3 +204,24 @@ Generated 200 active masks for mode random_blocks.
   [k=149] UNSAT or Timeout (60.05s)
 
 [Iteration 63/150] Mask: rand_blk_14x1_64 (Active cells: 196)
+  [k=149] UNSAT or Timeout (60.07s)
+
+[Iteration 64/150] Mask: rand_blk_14x1_23 (Active cells: 196)
+  [k=149] UNSAT or Timeout (60.25s)
+
+[Iteration 65/150] Mask: rand_blk_4x8_40 (Active cells: 121)
+  [k=149] UNSAT or Timeout (0.60s)
+
+[Iteration 66/150] Mask: rand_blk_12x1_36 (Active cells: 144)
+  [k=149] UNSAT or Timeout (60.06s)
+
+[Iteration 67/150] Mask: rand_blk_14x1_111 (Active cells: 196)
+  [k=149] UNSAT or Timeout (60.06s)
+
+[Iteration 68/150] Mask: rand_blk_6x4_52 (Active cells: 92)
+  [k=149] UNSAT or Timeout (5.64s)
+
+[Iteration 69/150] Mask: rand_blk_12x1_141 (Active cells: 144)
+  [k=149] UNSAT or Timeout (60.05s)
+
+[Iteration 70/150] Mask: rand_blk_10x2_188 (Active cells: 176)
