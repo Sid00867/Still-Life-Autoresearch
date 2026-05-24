@@ -29,3 +29,10 @@ run_id	n	live_cells	density	method_class	variant	status	notes
 35	19	181	50.14%	D	Z3-multi-mask-VLNS	keep	Shattered records using randomized multi-mask Z3 VLNS: 181 cells.
 36	20	198	49.50%	D	Z3-multi-mask-VLNS	keep	Shattered records using randomized multi-mask Z3 VLNS: 198 cells.
 37	21	226	51.25%	D	Z3-multi-mask-VLNS	keep	Shattered records using randomized multi-mask Z3 VLNS: 226 cells.
+48	17	146	50.52%	D	Heuristic-G-3x3	keep	Z3-free greedy 3x3 local repair sweep: verified 146 cells.
+49	19	181	50.14%	D	Heuristic-G-3x3	keep	Z3-free greedy 3x3 local repair sweep: verified 181 cells.
+50	20	198	49.50%	D	Heuristic-G-3x3	keep	Z3-free greedy 3x3 local repair sweep: verified 198 cells.
+51	21	226	51.25%	D	Heuristic-G-3x3	keep	Z3-free greedy 3x3 local repair sweep: verified 226 cells.
+52	31	486	50.57%	D	Heuristic-G-3x3	keep	Z3-free greedy 3x3 local repair sweep: verified 486 cells.
+53	32	519	50.68%	D	Heuristic-G-3x3	keep	Z3-free greedy 3x3 local repair sweep: verified 519 cells.
+
