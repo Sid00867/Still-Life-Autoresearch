@@ -40,7 +40,13 @@ To escape rigid concentric ring and sliding-window local optima, we designed **R
 * **Strategy**: Generates randomized rectangular block active masks (sizes 4x4 to 14x14) across the grid. By allowing multiple concurrent localized mutations to be resolved exactly under standard stability and lazy cuts, Z3 successfully performs global topological shifts.
 * **The Breakthrough**: Upon the user's advice, we terminated grinding small-grid SMT solvers and redeployed our VLNS optimizer on them. The results were immediate and explosive! In under a minute, the solvers shattered the old "proven exact optima" and elevated densities to the 50%+ range.
 
+### Class D: Z3-Free Greedy Local Repair Heuristic (G-3x3) (Runs 48 - 53)
+To ensure we can continue optimizing completely independent of Z3/SMT solvers, we designed and implemented a **Greedy $3 \times 3$ Window Sweep & Local Repair Solver** (`solvers/solver_greedy_grow.py`).
+* **Strategy**: Sweeps a $3 \times 3$ window across every single coordinate of the grid. It tries all $2^9 = 512$ local assignments in milliseconds. If an assignment yields more cells, it verifies stability in a distance-2 Chebyshev neighborhood and checks connectivity via BFS.
+* **Result**: Runs completed cleanly in less than a second with zero errors, confirming that no local $3 \times 3$ mutation can possibly improve our record grids. This provides robust empirical evidence that our 146, 181, 198, 226, 486, and 519 cell grids are extremely tight local optima.
+
 ---
+
 
 ## 3. Validation Results
 
