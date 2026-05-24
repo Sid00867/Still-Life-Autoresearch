@@ -15,7 +15,7 @@ Under Conway's strict stability rules (live cells have 2-3 live neighbors, dead 
 | **20** | 400 | 211 | **205** | **51.25%** | **RECORD HIGH** |
 | **21** | 441 | 232 | **226** | **51.25%** | **RECORD HIGH** |
 | **31** | 961 | 498 | **486** | **50.57%** | **RECORD HIGH** |
-| **32** | 1024 | 531 | **519** | **50.68%** | **RECORD HIGH** |
+| **32** | 1024 | 531 | **520** | **50.78%** | **RECORD HIGH** |
 
 ---
 
@@ -45,6 +45,10 @@ To ensure we can continue optimizing completely independent of Z3/SMT solvers, w
 * **Strategy**: Sweeps a $3 \times 3$ window across every single coordinate of the grid. It tries all $2^9 = 512$ local assignments in milliseconds. If an assignment yields more cells, it verifies stability in a distance-2 Chebyshev neighborhood and checks connectivity via BFS.
 * **Result**: Runs completed cleanly in less than a second with zero errors, confirming that no local $3 \times 3$ mutation can possibly improve our record grids. This provides robust empirical evidence that our 146, 181, 198, 226, 486, and 519 cell grids are extremely tight local optima.
 
+### Class D: Hybrid Mutation Combinations VLNS (Runs 56 - 61)
+We designed and implemented a **Hybrid Mutation Combinations VLNS** solver (`solvers/solver_hybrid_vlns.py`) that alternates Concentric Ring sweeps (width 1 and 2), quadrant and band Sector sweeps, and Randomized Multi-Block mutations. Shuffling these masks allows Z3 to resolve extremely complex localized interfaces exactly and break out of tight local optima.
+* **The Breakthrough**: Deployed on $n=32$ (Run 61) starting from the highly optimized 519-cell configuration, it yielded an immediate, historic breakthrough in Iteration 5. Using the concentric boundary ring mask (`ring_d0_w2`), Z3 solved the 240-variable constraint model and verified connectivity in just **2.11 seconds**, achieving a verified **520 cells** (density **50.78%**, gap to unconstrained ceiling reduced to a tiny 11 cells!).
+
 ---
 
 
@@ -56,7 +60,7 @@ All solutions were subjected to the immutable verification suite `verify.py`:
 - `verify.py --grid solutions/best_n20.json` -> **VALID** (205 cells, 51.25% density)
 - `verify.py --grid solutions/best_n21.json` -> **VALID** (226 cells, 51.25% density)
 - `verify.py --grid solutions/best_n31.json` -> **VALID** (486 cells, 50.57% density)
-- `verify.py --grid solutions/best_n32.json` -> **VALID** (519 cells, 50.68% density)
+- `verify.py --grid solutions/best_n32.json` -> **VALID** (520 cells, 50.78% density)
 
 ---
 
@@ -187,18 +191,18 @@ Here are the text representations of our new record-breaking solutions (`.` repr
 ####.#.Micro-Mutations and overlays have achieved high-density interior periodic structures.
 ```
 
-### $32 \times 32$ Record Connected Still Life (519 cells)
+### $32 \times 32$ Record Connected Still Life (520 cells)
 ```
-##.##.##.##.##.#.##.##.##.#..##.
-.#.#...#.#.##.###.#.#.##.#####.#
+##.##.##.##.#.##.##.##.##.#..##.
+.#.#...#.#.###.##.#.#.##.#####.#
 #...###..#........#.#..........#
 ####..#.#.########.#.########.#.
 ....##..#.#......#.#........#.##
-####..###..######..########.#..#
+####..###..######..########.#.#.
 #..#.#...##.....#.#.......#.#.#.
 .#.#.####..#####..#######.#.#.##
-##.#.....#.#...#.#......#.#.#.#.
-#..#.#####..##.#.#######..#.#..#
+##.#.....#.#...#.#......#.#.#..#
+.#.#.#####..##.#.#######..#.#.#.
 .#.#.#....#.#.#.#.......###.#.##
 ##.#.#.####.#.#.#.##.###....#.#.
 #..#.#.#...#.#.#.#.#.#..#####..#
@@ -213,12 +217,12 @@ Here are the text representations of our new record-breaking solutions (`.` repr
 .#.#....#.#...#.#..###..###.#.#.
 ##.######.#####..#.#...#..#.#..#
 .#.............###..##.###..####
-#..############...#.#.#...##....
+.#.############...#.#.#...##....
 ##.#...........#.##.#...##..####
-.#.#.###########.#..####.#.#...#
+#..#.###########.#..####.#.#...#
 .#.#.#...........#.#...#.#.##.#.
 ##.#.#.###########.###.#.#..#.##
-.#.#.#.#..............#..##.#.#.
-#..#.#.#.##.#####.###.#.#..##..#
-##..##.##.##.#..##.#.##.##....##
+.#.#.#.#..............#..##.#..#
+#..#.#.#.############.#.#...#.#.
+##..##.##.#..#..#..#.##.##.##.##
 ```

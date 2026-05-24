@@ -1,7 +1,7 @@
 # Research Memory — Connected Maximum-Density Still Life
 
 ## Last Updated
-2026-05-24T13:40:00Z - run_37
+2026-05-25T01:30:00Z - run_61
 
 ## Current Best Results
 | n  | best_live_cells | density% | method | run_id | gap_to_upper |
@@ -11,7 +11,7 @@
 | 20 | 205             | 51.25%   | D-HybridVLNS      | 56     | 6            |
 | 21 | 226             | 51.25%   | D-VLNS-multi-mask | 37     | 6            |
 | 31 | 486             | 50.57%   | D-VLNS-multi-mask | 27     | 12           |
-| 32 | 519             | 50.68%   | D-VLNS-multi-mask | 26     | 12           |
+| 32 | 520             | 50.78%   | D-HybridVLNS      | 61     | 11           |
 
 ## What Has Been Tried (method × n matrix)
 | Method Variant | n=17 | n=19 | n=20 | n=21 | n=31 | n=32 |

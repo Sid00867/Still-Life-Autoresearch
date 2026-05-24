@@ -53,4 +53,9 @@
 
 ## Phase 6: Hybrid Mutation Combinations
 - [x] Implement `solvers/solver_hybrid_vlns.py` to alternate block, ring, and sector masks
-- [/] Execute hybrid VLNS sweeps on $n \in \{19, 20, 21, 31, 32\}$ (n=19 and n=20 hybrid sweeps completed, achieving 182 and 205 cells respectively!)
+- [x] Execute hybrid VLNS sweeps on $n \in \{19, 20\}$ (achieved 182 and 205 cells respectively!)
+
+## Phase 7: Multi-Grid Hybrid VLNS sweeps for n=21, 31, 32
+- [/] Run high-intensity Z3 Hybrid VLNS on $n=21$ (Run 59) to push past 226 cells (in progress...)
+- [/] Run high-intensity Z3 Hybrid VLNS on $n=31$ (Run 60) to push past 486 cells (in progress...)
+- [/] Run high-intensity Z3 Hybrid VLNS on $n=32$ (Run 61) to push past 519 cells (in progress, successfully broke record with 520 cells!)
