@@ -178,3 +178,5 @@ Generated 200 active masks for mode random_blocks.
   [k=149] UNSAT or Timeout (32.84s)
 
 [Iteration 55/150] Mask: rand_blk_12x1_93 (Active cells: 144)
+  [k=149] Found candidate with 149 cells (lazy step 0, 54.37s)
+    Added 3 connectivity cut constraints.
