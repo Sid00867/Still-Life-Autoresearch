@@ -6,7 +6,7 @@
 ## Current Best Results
 | n  | best_live_cells | density% | method | run_id | gap_to_upper |
 |----|-----------------|----------|--------|--------|--------------|
-| 17 | 146             | 50.52%   | D-VLNS-multi-mask | 34     | 7            |
+| 17 | 148             | 51.21%   | D-VLNS-multi-mask | 54     | 5            |
 | 19 | 181             | 50.14%   | D-VLNS-multi-mask | 35     | 9            |
 | 20 | 198             | 49.50%   | D-VLNS-multi-mask | 36     | 13           |
 | 21 | 226             | 51.25%   | D-VLNS-multi-mask | 37     | 6            |

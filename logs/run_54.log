@@ -1,0 +1,126 @@
+Loaded warm start grid from solutions/best_n17.json with 146 cells.
+Generated 200 active masks for mode random_blocks.
+
+[Iteration 1/150] Mask: rand_blk_14x1_128 (Active cells: 196)
+  [k=147] UNSAT or Timeout (60.04s)
+
+[Iteration 2/150] Mask: rand_blk_4x8_90 (Active cells: 107)
+  [k=147] UNSAT or Timeout (0.32s)
+
+[Iteration 3/150] Mask: rand_blk_12x1_34 (Active cells: 144)
+  [k=147] UNSAT or Timeout (60.09s)
+
+[Iteration 4/150] Mask: rand_blk_12x1_100 (Active cells: 144)
+  [k=147] UNSAT or Timeout (60.03s)
+
+[Iteration 5/150] Mask: rand_blk_4x8_167 (Active cells: 101)
+  [k=147] UNSAT or Timeout (0.19s)
+
+[Iteration 6/150] Mask: rand_blk_12x1_92 (Active cells: 144)
+  [k=147] UNSAT or Timeout (60.03s)
+
+[Iteration 7/150] Mask: rand_blk_10x2_138 (Active cells: 110)
+  [k=147] UNSAT or Timeout (54.05s)
+
+[Iteration 8/150] Mask: rand_blk_4x8_176 (Active cells: 86)
+  [k=147] UNSAT or Timeout (0.28s)
+
+[Iteration 9/150] Mask: rand_blk_12x1_185 (Active cells: 144)
+  [k=147] Found candidate with 147 cells (lazy step 0, 13.03s)
+    Added 2 connectivity cut constraints.
+  [k=147] UNSAT or Timeout (60.01s)
+
+[Iteration 10/150] Mask: rand_blk_14x1_96 (Active cells: 196)
+  [k=147] UNSAT or Timeout (60.04s)
+
+[Iteration 11/150] Mask: rand_blk_14x1_60 (Active cells: 196)
+  [k=147] UNSAT or Timeout (60.13s)
+
+[Iteration 12/150] Mask: rand_blk_10x2_31 (Active cells: 155)
+  [k=147] UNSAT or Timeout (60.04s)
+
+[Iteration 13/150] Mask: rand_blk_8x3_97 (Active cells: 114)
+  [k=147] UNSAT or Timeout (6.51s)
+
+[Iteration 14/150] Mask: rand_blk_4x8_76 (Active cells: 106)
+  [k=147] UNSAT or Timeout (0.70s)
+
+[Iteration 15/150] Mask: rand_blk_12x1_101 (Active cells: 144)
+  [k=147] UNSAT or Timeout (60.04s)
+
+[Iteration 16/150] Mask: rand_blk_6x4_125 (Active cells: 55)
+  [k=147] UNSAT or Timeout (0.34s)
+
+[Iteration 17/150] Mask: rand_blk_6x4_174 (Active cells: 116)
+  [k=147] UNSAT or Timeout (2.53s)
+
+[Iteration 18/150] Mask: rand_blk_14x1_27 (Active cells: 196)
+  [k=147] Found candidate with 147 cells (lazy step 0, 8.71s)
+    Added 4 connectivity cut constraints.
+  [k=147] UNSAT or Timeout (60.00s)
+
+[Iteration 19/150] Mask: rand_blk_12x1_153 (Active cells: 144)
+  [k=147] UNSAT or Timeout (60.03s)
+
+[Iteration 20/150] Mask: rand_blk_10x2_59 (Active cells: 152)
+  [k=147] Found candidate with 147 cells (lazy step 0, 21.27s)
+    Added 2 connectivity cut constraints.
+  [k=147] UNSAT or Timeout (60.01s)
+
+[Iteration 21/150] Mask: rand_blk_14x1_113 (Active cells: 196)
+  [k=147] UNSAT or Timeout (60.05s)
+
+[Iteration 22/150] Mask: rand_blk_6x4_74 (Active cells: 110)
+  [k=147] UNSAT or Timeout (2.38s)
+
+[Iteration 23/150] Mask: rand_blk_6x4_5 (Active cells: 124)
+  [k=147] Found candidate with 147 cells (lazy step 0, 0.88s)
+*** SAVED NEW GLOBAL BEST to solutions/best_n17.json (147 cells) ***
+
+[Iteration 24/150] Mask: rand_blk_4x8_16 (Active cells: 106)
+  [k=148] UNSAT or Timeout (0.40s)
+
+[Iteration 25/150] Mask: rand_blk_8x3_45 (Active cells: 108)
+  [k=148] Found candidate with 148 cells (lazy step 0, 1.95s)
+    Added 3 connectivity cut constraints.
+  [k=148] UNSAT or Timeout (60.01s)
+
+[Iteration 26/150] Mask: rand_blk_4x8_163 (Active cells: 95)
+  [k=148] UNSAT or Timeout (0.31s)
+
+[Iteration 27/150] Mask: rand_blk_4x8_147 (Active cells: 101)
+  [k=148] UNSAT or Timeout (0.37s)
+
+[Iteration 28/150] Mask: rand_blk_12x1_178 (Active cells: 144)
+  [k=148] UNSAT or Timeout (60.03s)
+
+[Iteration 29/150] Mask: rand_blk_12x1_38 (Active cells: 144)
+  [k=148] Found candidate with 148 cells (lazy step 0, 37.75s)
+    Added 4 connectivity cut constraints.
+  [k=148] UNSAT or Timeout (60.01s)
+
+[Iteration 30/150] Mask: rand_blk_14x1_161 (Active cells: 196)
+  [k=148] UNSAT or Timeout (60.05s)
+
+[Iteration 31/150] Mask: rand_blk_10x2_171 (Active cells: 137)
+  [k=148] Found candidate with 148 cells (lazy step 0, 7.49s)
+*** SAVED NEW GLOBAL BEST to solutions/best_n17.json (148 cells) ***
+
+[Iteration 32/150] Mask: rand_blk_6x4_168 (Active cells: 128)
+  [k=149] Found candidate with 149 cells (lazy step 0, 2.23s)
+    Added 2 connectivity cut constraints.
+  [k=149] UNSAT or Timeout (60.01s)
+
+[Iteration 33/150] Mask: rand_blk_14x1_21 (Active cells: 196)
+  [k=149] UNSAT or Timeout (60.05s)
+
+[Iteration 34/150] Mask: rand_blk_10x2_10 (Active cells: 158)
+  [k=149] UNSAT or Timeout (60.03s)
+
+[Iteration 35/150] Mask: rand_blk_4x8_105 (Active cells: 104)
+  [k=149] UNSAT or Timeout (0.50s)
+
+[Iteration 36/150] Mask: rand_blk_6x4_25 (Active cells: 115)
+  [k=149] UNSAT or Timeout (1.57s)
+
+[Iteration 37/150] Mask: rand_blk_10x2_182 (Active cells: 164)

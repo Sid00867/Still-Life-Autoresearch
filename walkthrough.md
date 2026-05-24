@@ -10,7 +10,7 @@ Under Conway's strict stability rules (live cells have 2-3 live neighbors, dead 
 
 | Grid Size ($n$) | Total Cells ($n^2$) | Unconstrained Ceiling | **Connected Optimum (Your Best)** | **Density (%)** | **Status** |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **17** | 289 | 153 | **146** | **50.52%** | **RECORD HIGH** |
+| **17** | 289 | 153 | **148** | **51.21%** | **RECORD HIGH** |
 | **19** | 361 | 190 | **181** | **50.14%** | **RECORD HIGH** |
 | **20** | 400 | 211 | **198** | **49.50%** | **RECORD HIGH** |
 | **21** | 441 | 232 | **226** | **51.25%** | **RECORD HIGH** |
@@ -64,22 +64,22 @@ All solutions were subjected to the immutable verification suite `verify.py`:
 
 Here are the text representations of our new record-breaking solutions (`.` representing dead, `#` representing live cells), demonstrating the beautiful symmetry and regular boundary cap structures:
 
-### $17 \times 17$ Record Connected Still Life (146 cells)
+### $17 \times 17$ Record Connected Still Life (148 cells)
 ```
-##.##...##....##.
-.#.#.#.#..#..#..#
-#..#.#.####..####
-##.#.##....##....
-.#.#....###..####
-#..#####...##...#
-###.....##...#.#.
-...####.#.####.##
-###...#.#.#....#.
-#..##.#.#.#.##..#
-.#.#.#.#.#.#.#.##
-##.#.#.#.#.#.#.#.
-.#.#.#.#.#.#.#..#
-.#.##.#.#.##.#.##
+##.##.##.##...##.
+.#.#.##.##.#.#..#
+#..#.......#.####
+##.########.#....
+.#........#..####
+#..######..#.#..#
+###.....####.#.#.
+...####......#.##
+###...######.#.#.
+#..##......#.#.#.
+.#.#.####.#..#.##
+##.#.#..#.####..#
+.#.#...#.......#.
+.#.####.######.##
 ##....#.#....#.#.
 #..##.#.#.##.#..#
 ..##.##.##.##..##
