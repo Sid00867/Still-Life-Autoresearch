@@ -48,9 +48,9 @@
 ## Phase 5: Return to Z3 Randomized Multi-Mask VLNS
 - [x] Run high-intensity Z3 Multi-Mask VLNS on $n=17$ (Run 54) to push past 146 cells (achieved 148 cells!)
 - [ ] Run high-intensity Z3 Multi-Mask VLNS on $n=19$ (Run 55) to push past 181 cells
-- [ ] Run high-intensity Z3 Multi-Mask VLNS on $n=20$ (Run 56) to push past 198 cells
+- [x] Run high-intensity Z3 Multi-Mask VLNS on $n=20$ (Run 56) to push past 198 cells (achieved 199 cells using Hybrid VLNS!)
 - [ ] Run high-intensity Z3 Multi-Mask VLNS on $n=21$ (Run 57) to push past 226 cells
 
 ## Phase 6: Hybrid Mutation Combinations
-- [ ] Implement `solvers/solver_hybrid_vlns.py` to alternate block, ring, and sector masks
-- [ ] Execute hybrid VLNS sweeps on $n \in \{19, 20, 21, 31, 32\}$
+- [x] Implement `solvers/solver_hybrid_vlns.py` to alternate block, ring, and sector masks
+- [/] Execute hybrid VLNS sweeps on $n \in \{19, 20, 21, 31, 32\}$ (n=20 hybrid sweep completed with 199 cells!)

@@ -124,3 +124,57 @@ Generated 200 active masks for mode random_blocks.
   [k=149] UNSAT or Timeout (1.57s)
 
 [Iteration 37/150] Mask: rand_blk_10x2_182 (Active cells: 164)
+  [k=149] UNSAT or Timeout (60.05s)
+
+[Iteration 38/150] Mask: rand_blk_6x4_154 (Active cells: 78)
+  [k=149] UNSAT or Timeout (0.41s)
+
+[Iteration 39/150] Mask: rand_blk_8x3_120 (Active cells: 150)
+  [k=149] UNSAT or Timeout (60.02s)
+
+[Iteration 40/150] Mask: rand_blk_14x1_71 (Active cells: 196)
+  [k=149] UNSAT or Timeout (60.11s)
+
+[Iteration 41/150] Mask: rand_blk_12x1_104 (Active cells: 144)
+  [k=149] UNSAT or Timeout (60.04s)
+
+[Iteration 42/150] Mask: rand_blk_6x4_160 (Active cells: 101)
+  [k=149] UNSAT or Timeout (1.57s)
+
+[Iteration 43/150] Mask: rand_blk_4x8_192 (Active cells: 102)
+  [k=149] UNSAT or Timeout (1.66s)
+
+[Iteration 44/150] Mask: rand_blk_8x3_131 (Active cells: 143)
+  [k=149] UNSAT or Timeout (60.06s)
+
+[Iteration 45/150] Mask: rand_blk_4x8_67 (Active cells: 98)
+  [k=149] UNSAT or Timeout (1.29s)
+
+[Iteration 46/150] Mask: rand_blk_8x3_17 (Active cells: 126)
+  [k=149] UNSAT or Timeout (39.84s)
+
+[Iteration 47/150] Mask: rand_blk_6x4_57 (Active cells: 124)
+  [k=149] UNSAT or Timeout (1.63s)
+
+[Iteration 48/150] Mask: rand_blk_8x3_66 (Active cells: 112)
+  [k=149] UNSAT or Timeout (10.24s)
+
+[Iteration 49/150] Mask: rand_blk_10x2_137 (Active cells: 119)
+  [k=149] UNSAT or Timeout (60.05s)
+
+[Iteration 50/150] Mask: rand_blk_14x1_135 (Active cells: 196)
+  [k=149] UNSAT or Timeout (60.05s)
+
+[Iteration 51/150] Mask: rand_blk_6x4_72 (Active cells: 90)
+  [k=149] UNSAT or Timeout (0.57s)
+
+[Iteration 52/150] Mask: rand_blk_14x1_130 (Active cells: 196)
+  [k=149] UNSAT or Timeout (60.06s)
+
+[Iteration 53/150] Mask: rand_blk_10x2_173 (Active cells: 168)
+  [k=149] UNSAT or Timeout (60.06s)
+
+[Iteration 54/150] Mask: rand_blk_8x3_121 (Active cells: 126)
+  [k=149] UNSAT or Timeout (32.84s)
+
+[Iteration 55/150] Mask: rand_blk_12x1_93 (Active cells: 144)
