@@ -23,3 +23,4 @@ run_id	n	live_cells	density	method_class	variant	status	notes
 24	31	480	49.95%	D	Z3-sliding-VLNS	keep	Optimized overlapping sliding windows W=14: 480 cells.
 25	32	518	50.59%	D	Z3-sliding-VLNS	keep	Optimized overlapping sliding windows W=14: 518 cells.
 26	32	519	50.68%	D	Z3-multi-mask-VLNS	keep	Shattered records using randomized multi-mask Z3 VLNS: 519 cells.
+30	19	133	36.84%	C	Z3-lazy-rigorous	keep	Shattered records using rigorous exact SMT: 133 cells!

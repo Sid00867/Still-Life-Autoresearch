@@ -1,13 +1,13 @@
 # Research Memory — Connected Maximum-Density Still Life
 
 ## Last Updated
-2026-05-24T12:15:00Z - run_26
+2026-05-24T12:20:00Z - run_30
 
 ## Current Best Results
 | n  | best_live_cells | density% | method | run_id | gap_to_upper |
 |----|-----------------|----------|--------|--------|--------------|
 | 17 | 111             | 38.41%   | C-Z3-lazy | 4      | 42           |
-| 19 | 127             | 35.18%   | C-Z3-lazy | 5      | 63           |
+| 19 | 133             | 36.84%   | C-Z3-lazy-rigorous | 30     | 57           |
 | 20 | 151             | 37.75%   | C-Z3-lazy | 6      | 60           |
 | 21 | 169             | 38.32%   | C-Z3-lazy | 7      | 63           |
 | 31 | 480             | 49.95%   | D-VLNS-ring       | 22     | 18           |
@@ -18,7 +18,7 @@
 |----------------|------|------|------|------|------|------|
 | SA-random (A)  | 0 (failed) | —    | —    | —    | —    | —    |
 | SA-beehive (A) | 0 (failed) | —    | —    | —    | —    | —    |
-| Z3-lazy (C)    | 111  | 127  | 151  | 169  | timeout | timeout |
+| Z3-lazy (C)    | 111  | 133  | 151  | 169  | timeout | timeout |
 | Z3-core_frozen-21 (C/D) | — | —    | —    | —    | 305  | 368  |
 | Z3-sliding-VLNS (D)    | — | —    | —    | —    | 480  | 518  |
 | Z3-ring-VLNS (D)       | — | —    | —    | —    | 480  | 518  |
@@ -43,7 +43,7 @@
 * **[TRIED] [solver_14.py / solver_15.py] Concentric Ring VLNS**: Run Z3 iteratively on thin, concentric square layers (width 1) of the best solutions. Sweeping concentric rings was a massive success, boosting $n=32$ to 436 and $n=31$ to 376.
 
 ## Idea Backlog (prioritized)
-1. **run_27** | n=31 | Z3 Randomized Multi-Mask VLNS (Seed 42) | Warm start from best_n31.json (480 cells), run a highly randomized multi-mask Z3 VLNS with max_iters=300 and timeout=60, using smaller overlapping block masks and different random seeds to squeeze out the remaining 18 cells. Apply the 50-iteration plateau rule. (Est. yield: +3 cells)
+1. **run_33** | n=19 | Z3 Rigorous SMT Search (>= 134) | Continue the rigorous exact search on n=19 starting from 133 cells to see if it can be optimized even further. (Est. yield: +1 cell)
 2. **run_28** | n=32 | Z3 Sector/Quadrant VLNS (Different Wedges) | Warm start from best_n32.json (519 cells), sweep with custom angled wedges (e.g. 8 overlapping wedges instead of 4) to resolve localized radial boundary seams. (Est. yield: +2 cells)
 
 ## Structural Patterns Observed
