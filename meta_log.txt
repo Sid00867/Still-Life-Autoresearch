@@ -3,9 +3,9 @@
 ## Performance Table
 | n  | n²   | Unconstrained upper bound | Your best | Gap to upper |
 |----|------|--------------------------|-----------|--------------|
-| 17 | 289  | 153 (52.9%)              | 148 (51.21%) | 5            |
-| 19 | 361  | 190 (52.6%)              | 182 (50.42%) | 8            |
-| 20 | 400  | 211 (52.8%)              | 205 (51.25%) | 6            |
+| 17 | 289  | 153 (52.9%)              | 149 (51.56%) | 4            |
+| 19 | 361  | 190 (52.6%)              | 183 (50.69%) | 7            |
+| 20 | 400  | 211 (52.8%)              | 206 (51.50%) | 5            |
 | 21 | 441  | 232 (52.6%)              | 226 (51.25%) | 6            |
 | 31 | 961  | 498 (51.8%)              | 486 (50.57%) | 12           |
 | 32 | 1024 | 531 (51.9%)              | 520 (50.78%) | 11           |
@@ -34,4 +34,9 @@
 - **2026-05-24 18:00 (Run 56 Breakthrough)**: Designed and executed the advanced **Hybrid Mutation Combinations VLNS** (Run 56) on $n=20$ warm-starting from 198 cells. The solver interleaved concentric rings, quad/band sectors, and randomized blocks. It succeeded spectacularly: in Iteration 10, it found **199 cells** (49.75% density) using `band_H_3` in 35.91s; in Iteration 16 it pushed to **200 cells** (exactly **50.00%** density) using `rand_blk_6x4_149` in 2.33s; in Iteration 19 it reached **201 cells** (50.25% density) using `rand_blk_12x1_127` in 15.37s; in Iteration 36 it reached **202 cells** (50.50% density) using `rand_blk_8x3_102` in 4.64s; in Iteration 56 it reached **203 cells** (50.75% density) using `ring_d0_w2` in 1.04s; in Iteration 91 it reached **204 cells** (51.00% density) using `wedge_Right` in 28.70s; and in Iteration 97 it achieved an astronomical, fully verified **205 cells** (density **51.25%**, gap to unconstrained optimum reduced to just 6 cells) using a horizontal boundary sector band mask (`band_H_0`) in **40.45 seconds**!
 - **2026-05-24 20:00 (Run 58 Breakthrough)**: Applied the advanced **Hybrid Mutation Combinations VLNS** (Run 58) on $n=19$ warm-starting from 181 cells. The run found a spectacular series of localized structural improvements, and in Iteration 26 it successfully found and connected a record-breaking **182-cell connected still life** (density **50.42%**, gap to unconstrained optimum reduced to just 8 cells) using a randomized block mask (`rand_blk_10x2_31`) in **38.64 seconds**.
 - **2026-05-25 01:25 (Run 61 Breakthrough)**: Deployed the advanced **Hybrid Mutation Combinations VLNS** (Run 61) on $n=32$ warm-starting from 519 cells. The run yielded a historic breakthrough in Iteration 5: using the concentric boundary ring mask (`ring_d0_w2`), Z3 solved the 240-variable constraint subproblem and checked connectivity in just **2.11 seconds**, achieving a spectacular, fully verified new connected still life record of **520 cells** (density **50.78%**, gap to unconstrained upper bound reduced to a tiny 11 cells)!
+- **2026-05-25 05:00 (Runs 62-64 Breakthroughs)**: Deployed our new **Exhaustive Boundary Ring & Sector VLNS** (E-BRS-VLNS) script (`solvers/solver_exhaustive_boundary.py`) with a high 300-second timeout per Z3 check and the plateau rule disabled. The results were a historic, sweeping success, smashing records across three separate grid sizes:
+  * **$n=17$ (Run 62) surged to 149 cells** (density **51.56%**, gap to unconstrained optimum: 4): Discovered in Iteration 16 using a quadrant boundary sector mask (`quadrant_TR`) in **224.24 seconds**.
+  * **$n=19$ (Run 63) surged to 183 cells** (density **50.69%**, gap: 7): Discovered in Iteration 24 using a horizontal boundary sector band mask (`band_H_0`) in **196.38 seconds**.
+  * **$n=20$ (Run 64) surged to 206 cells** (density **51.50%**, gap: 5): Discovered in Iteration 25 using a vertical boundary sector band mask (`band_V_0`) in **99.60 seconds**.
+
 

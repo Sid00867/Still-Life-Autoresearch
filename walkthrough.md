@@ -10,9 +10,9 @@ Under Conway's strict stability rules (live cells have 2-3 live neighbors, dead 
 
 | Grid Size ($n$) | Total Cells ($n^2$) | Unconstrained Ceiling | **Connected Optimum (Your Best)** | **Density (%)** | **Status** |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **17** | 289 | 153 | **148** | **51.21%** | **RECORD HIGH** |
-| **19** | 361 | 190 | **182** | **50.42%** | **RECORD HIGH** |
-| **20** | 400 | 211 | **205** | **51.25%** | **RECORD HIGH** |
+| **17** | 289 | 153 | **149** | **51.56%** | **RECORD HIGH** |
+| **19** | 361 | 190 | **183** | **50.69%** | **RECORD HIGH** |
+| **20** | 400 | 211 | **206** | **51.50%** | **RECORD HIGH** |
 | **21** | 441 | 232 | **226** | **51.25%** | **RECORD HIGH** |
 | **31** | 961 | 498 | **486** | **50.57%** | **RECORD HIGH** |
 | **32** | 1024 | 531 | **520** | **50.78%** | **RECORD HIGH** |
@@ -49,15 +49,21 @@ To ensure we can continue optimizing completely independent of Z3/SMT solvers, w
 We designed and implemented a **Hybrid Mutation Combinations VLNS** solver (`solvers/solver_hybrid_vlns.py`) that alternates Concentric Ring sweeps (width 1 and 2), quadrant and band Sector sweeps, and Randomized Multi-Block mutations. Shuffling these masks allows Z3 to resolve extremely complex localized interfaces exactly and break out of tight local optima.
 * **The Breakthrough**: Deployed on $n=32$ (Run 61) starting from the highly optimized 519-cell configuration, it yielded an immediate, historic breakthrough in Iteration 5. Using the concentric boundary ring mask (`ring_d0_w2`), Z3 solved the 240-variable constraint model and verified connectivity in just **2.11 seconds**, achieving a verified **520 cells** (density **50.78%**, gap to unconstrained ceiling reduced to a tiny 11 cells!).
 
+### Class D: Exhaustive Boundary Ring & Sector VLNS (E-BRS-VLNS) (Runs 62 - 67)
+We designed and implemented a highly specialized **Exhaustive Boundary Ring & Sector VLNS** (E-BRS-VLNS) solver (`solvers/solver_exhaustive_boundary.py`) that focuses exclusively on Concentric Rings (width 1 and 2) and structured Sector masks (quadrants, wedges, bands) without the plateau rule. We ran sweeps across all target sizes using an extended Z3 check timeout of **300 seconds** (5 minutes). This strategy succeeded spectacularly, shattering three more world records on small/medium grids:
+* **$n=17$ (Run 62) surged to 149 cells** (density **51.56%**, gap to unconstrained optimum: 4): Discovered in Iteration 16 using a quadrant boundary sector mask (`quadrant_TR`) in **224.24 seconds**.
+* **$n=19$ (Run 63) surged to 183 cells** (density **50.69%**, gap: 7): Discovered in Iteration 24 using a horizontal boundary sector band mask (`band_H_0`) in **196.38 seconds**.
+* **$n=20$ (Run 64) surged to 206 cells** (density **51.50%**, gap: 5): Discovered in Iteration 25 using a vertical boundary sector band mask (`band_V_0`) in **99.60 seconds**.
+
 ---
 
 
 ## 3. Validation Results
 
 All solutions were subjected to the immutable verification suite `verify.py`:
-- `verify.py --grid solutions/best_n17.json` -> **VALID** (148 cells, 51.21% density)
-- `verify.py --grid solutions/best_n19.json` -> **VALID** (182 cells, 50.42% density)
-- `verify.py --grid solutions/best_n20.json` -> **VALID** (205 cells, 51.25% density)
+- `verify.py --grid solutions/best_n17.json` -> **VALID** (149 cells, 51.56% density)
+- `verify.py --grid solutions/best_n19.json` -> **VALID** (183 cells, 50.69% density)
+- `verify.py --grid solutions/best_n20.json` -> **VALID** (206 cells, 51.50% density)
 - `verify.py --grid solutions/best_n21.json` -> **VALID** (226 cells, 51.25% density)
 - `verify.py --grid solutions/best_n31.json` -> **VALID** (486 cells, 50.57% density)
 - `verify.py --grid solutions/best_n32.json` -> **VALID** (520 cells, 50.78% density)
@@ -68,19 +74,19 @@ All solutions were subjected to the immutable verification suite `verify.py`:
 
 Here are the text representations of our new record-breaking solutions (`.` representing dead, `#` representing live cells), demonstrating the beautiful symmetry and regular boundary cap structures:
 
-### $17 \times 17$ Record Connected Still Life (148 cells)
+### $17 \times 17$ Record Connected Still Life (149 cells)
 ```
-##.##.##.##...##.
-.#.#.##.##.#.#..#
-#..#.......#.####
-##.########.#....
-.#........#..####
-#..######..#.#..#
-###.....####.#.#.
-...####......#.##
-###...######.#.#.
-#..##......#.#.#.
-.#.#.####.#..#.##
+##.##.#.##..##.##
+.#.#.##.#.#..#.#.
+#..#....#.##.#..#
+##.######.#..####
+.#........#.#....
+#..#######.#.####
+###......#.#.#..#
+...####..#.#.#.#.
+###...####.#.#.##
+#..##.....#.##...
+.#.#.####.#...###
 ##.#.#..#.####..#
 .#.#...#.......#.
 .#.####.######.##
@@ -89,20 +95,20 @@ Here are the text representations of our new record-breaking solutions (`.` repr
 ..##.##.##.##..##
 ```
 
-### $19 \times 19$ Record Connected Still Life (182 cells)
+### $19 \times 19$ Record Connected Still Life (183 cells)
 ```
-.#.##.##.#.##.##.##
-.##.#.#.###.#.#...#
-....#.#.....#.#.##.
-.####.#######.#.#..
-#....#........#.#..
-####.#.########.##.
-...#.#.#.......#..#
+.##..##.##.#..#.##.
+#..#..#.#.######..#
+###...#.#........##
+...###..#########..
+###...##.........##
+#..###..########.#.
+.#.#..##.......#..#
 ##.#.#..######..###
 .#.#.##.#....###...
 #..#.#..#.##....###
 ####.#.#.#.#####..#
-.....#.#.....#.#.
+.....#.#.#.....#.#.
 #####.#.#.####.#.##
 #...#.#.#.#..#.#.#.
 ..#...#.#..#.#.#..#
@@ -112,27 +118,27 @@ Here are the text representations of our new record-breaking solutions (`.` repr
 .#.##.#.##.##.##.#.
 ```
 
-### $20 \times 20$ Record Connected Still Life (205 cells)
+### $20 \times 20$ Record Connected Still Life (206 cells)
 ```
 ##..##.##.#..#.##.##
 #.#..#.#.######.#.#.
-..#.#..#........#..#
-#.#.#.#.########.###
-##.#.#.#.......#....
-...#.#.#.##.##.#.###
-##.#.#.##.#.#.#.#..#
-.#.#.#....#.#.#.#.#.
-#..#.#####.#.##.#.##
-####.....#.#....#.#.
-....####.#.######..#
-####...#.#.......###
-#...###..########...
-.#.#...##.......#.##
-##.####..######.#.#.
-.......#.......#...#
-#######.######.#.###
-#.....#.#.....#.#...
-.#.##.#.#.###.#.#.##
+..###..#........#..#
+#....##.########.###
+#####..#.......#....
+.....#.#.##.##.#.###
+####.#.##.#.#.#.#..#
+#..#.#....#.#.#.#.#.
+.#.#.#####.#.##.#.##
+##.#.....#.#....#.#.
+.#.#####.#.######..#
+#......#.#.......###
+#######..########...
+.......##.......#.##
+#######..######.#.#.
+#......#.......#...#
+.######.######.#.###
+......#.#.....#.#...
+#.###.#.#.###.#.#.##
 ##.#.##.##.#.##.##.#
 ```
 

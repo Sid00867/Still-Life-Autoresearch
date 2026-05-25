@@ -1,14 +1,14 @@
 # Research Memory — Connected Maximum-Density Still Life
 
 ## Last Updated
-2026-05-25T01:30:00Z - run_61
+2026-05-25T05:00:00Z - run_64
 
 ## Current Best Results
 | n  | best_live_cells | density% | method | run_id | gap_to_upper |
 |----|-----------------|----------|--------|--------|--------------|
-| 17 | 148             | 51.21%   | D-VLNS-multi-mask | 54     | 5            |
-| 19 | 182             | 50.42%   | D-HybridVLNS      | 58     | 8            |
-| 20 | 205             | 51.25%   | D-HybridVLNS      | 56     | 6            |
+| 17 | 149             | 51.56%   | D-ExhaustiveBoundary | 62     | 4            |
+| 19 | 183             | 50.69%   | D-ExhaustiveBoundary | 63     | 7            |
+| 20 | 206             | 51.50%   | D-ExhaustiveBoundary | 64     | 5            |
 | 21 | 226             | 51.25%   | D-VLNS-multi-mask | 37     | 6            |
 | 31 | 486             | 50.57%   | D-VLNS-multi-mask | 27     | 12           |
 | 32 | 520             | 50.78%   | D-HybridVLNS      | 61     | 11           |

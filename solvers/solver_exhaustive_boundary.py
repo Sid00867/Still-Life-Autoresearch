@@ -1,0 +1,334 @@
+import numpy as np
+import json
+import sys
+import os
+import time
+import argparse
+import random
+from z3 import Solver, Bool, And, Or, Not, Implies, Sum, sat, unsat, If
+from collections import deque
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Z3 Exhaustive Boundary Ring & Sector VLNS Optimizer")
+    parser.add_argument("--run_id", type=str, required=True, help="Unique run ID")
+    parser.add_argument("--n", type=int, required=True, help="Grid size n")
+    parser.add_argument("--prev_json", type=str, required=True, help="Path to best JSON to start VLNS from")
+    parser.add_argument("--timeout", type=int, default=300, help="Timeout in seconds per Z3 check (default 300s)")
+    return parser.parse_args()
+
+def load_grid(json_path):
+    with open(json_path, 'r') as f:
+        data = json.load(f)
+    grid = np.array(data["grid"], dtype=int)
+    return grid
+
+def get_neighbors_indices(r, c, n_padded):
+    indices = []
+    for dr in [-1, 0, 1]:
+        for dc in [-1, 0, 1]:
+            if dr == 0 and dc == 0:
+                continue
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < n_padded and 0 <= nc < n_padded:
+                indices.append((nr, nc))
+    return indices
+
+def verify_connectivity(grid):
+    n = len(grid)
+    live_cells = sum(grid[r][c] for r in range(n) for c in range(n))
+    if live_cells == 0:
+        return False, []
+
+    start = None
+    for r in range(n):
+        for c in range(n):
+            if grid[r][c] == 1:
+                start = (r, c)
+                break
+        if start:
+            break
+
+    visited = set()
+    queue = deque([start])
+    visited.add(start)
+    while queue:
+        r, c = queue.popleft()
+        for dr in [-1, 0, 1]:
+            for dc in [-1, 0, 1]:
+                if dr == 0 and dc == 0:
+                    continue
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < n and 0 <= nc < n and (nr, nc) not in visited and grid[nr][nc] == 1:
+                    visited.add((nr, nc))
+                    queue.append((nr, nc))
+
+    if len(visited) == live_cells:
+        return True, [list(visited)]
+    
+    all_visited = set()
+    components = []
+    for r in range(n):
+        for c in range(n):
+            if grid[r][c] == 1 and (r, c) not in all_visited:
+                comp = []
+                q = deque([(r, c)])
+                all_visited.add((r, c))
+                while q:
+                    curr_r, curr_c = q.popleft()
+                    comp.append((curr_r, curr_c))
+                    for dr in [-1, 0, 1]:
+                        for dc in [-1, 0, 1]:
+                            if dr == 0 and dc == 0:
+                                continue
+                            nr, nc = curr_r + dr, curr_c + dc
+                            if 0 <= nr < n and 0 <= nc < n and (nr, nc) not in all_visited and grid[nr][nc] == 1:
+                                all_visited.add((nr, nc))
+                                q.append((nr, nc))
+                components.append(comp)
+    return False, components
+
+def save_solution(grid, live_cells, n, run_id, method_desc):
+    solution = {
+        "n": n,
+        "claimed_cells": int(live_cells),
+        "run_id": run_id,
+        "method": method_desc,
+        "grid": grid
+    }
+    
+    os.makedirs("solutions", exist_ok=True)
+    sol_path = f"solutions/best_n{n}.json"
+    
+    beat_best = True
+    if os.path.exists(sol_path):
+        try:
+            with open(sol_path, 'r') as f:
+                old_data = json.load(f)
+            if old_data.get("claimed_cells", 0) >= live_cells:
+                beat_best = False
+        except:
+            pass
+
+    if beat_best:
+        with open(sol_path, 'w') as f:
+            json.dump(solution, f, indent=2)
+        print(f"*** SAVED NEW GLOBAL BEST to {sol_path} ({live_cells} cells) ***", flush=True)
+        with open("candidate.json", 'w') as f:
+            json.dump(solution, f, indent=2)
+        return True
+    return False
+
+def generate_ring_masks(n, ring_width=2):
+    masks = []
+    num_rings = (n + 1) // 2
+    for r_idx in range(0, num_rings, ring_width):
+        mask = np.zeros((n, n), dtype=bool)
+        for r in range(n):
+            for c in range(n):
+                dist = min(r, c, n - 1 - r, n - 1 - c)
+                if r_idx <= dist < r_idx + ring_width:
+                    mask[r][c] = True
+        if np.any(mask):
+            masks.append((mask, f"ring_d{r_idx}_w{ring_width}"))
+    return masks
+
+def generate_sector_masks(n):
+    masks = []
+    half = n // 2
+    overlap = 3
+    
+    # 1. Four Quadrants
+    mask = np.zeros((n, n), dtype=bool)
+    mask[0 : half + overlap, 0 : half + overlap] = True
+    masks.append((mask, "quadrant_TL"))
+    
+    mask = np.zeros((n, n), dtype=bool)
+    mask[0 : half + overlap, half - overlap : n] = True
+    masks.append((mask, "quadrant_TR"))
+    
+    mask = np.zeros((n, n), dtype=bool)
+    mask[half - overlap : n, 0 : half + overlap] = True
+    masks.append((mask, "quadrant_BL"))
+    
+    mask = np.zeros((n, n), dtype=bool)
+    mask[half - overlap : n, half - overlap : n] = True
+    masks.append((mask, "quadrant_BR"))
+    
+    # 2. Diagonal wedges
+    mask = np.zeros((n, n), dtype=bool)
+    for r in range(n):
+        for c in range(n):
+            if r <= c and r <= n - 1 - r:
+                mask[r][c] = True
+    masks.append((mask, "wedge_Top"))
+    
+    mask = np.zeros((n, n), dtype=bool)
+    for r in range(n):
+        for c in range(n):
+            if r >= c and r >= n - 1 - r:
+                mask[r][c] = True
+    masks.append((mask, "wedge_Bottom"))
+    
+    mask = np.zeros((n, n), dtype=bool)
+    for r in range(n):
+        for c in range(n):
+            if c <= r and c <= n - 1 - c:
+                mask[r][c] = True
+    masks.append((mask, "wedge_Left"))
+    
+    mask = np.zeros((n, n), dtype=bool)
+    for r in range(n):
+        for c in range(n):
+            if c >= r and c >= n - 1 - c:
+                mask[r][c] = True
+    masks.append((mask, "wedge_Right"))
+    
+    # 3. Horizontal and Vertical bands
+    slice_w = max(4, n // 4)
+    for i in range(4):
+        start_r = max(0, i * slice_w - overlap)
+        end_r = min(n, (i + 1) * slice_w + overlap)
+        if start_r < end_r:
+            mask = np.zeros((n, n), dtype=bool)
+            mask[start_r:end_r, :] = True
+            masks.append((mask, f"band_H_{i}"))
+        
+        start_c = max(0, i * slice_w - overlap)
+        end_c = min(n, (i + 1) * slice_w + overlap)
+        if start_c < end_c:
+            mask = np.zeros((n, n), dtype=bool)
+            mask[:, start_c:end_c] = True
+            masks.append((mask, f"band_V_{i}"))
+
+    return masks
+
+def main():
+    args = parse_args()
+    n = args.n
+    n_padded = n + 2
+
+    # Load initial best grid
+    current_grid = load_grid(args.prev_json)
+    best_live = int(np.sum(current_grid))
+    print(f"Loaded warm start grid from {args.prev_json} with {best_live} cells.", flush=True)
+
+    # Generate structured boundary and sector masks
+    masks = []
+    masks.extend(generate_ring_masks(n, ring_width=1))
+    masks.extend(generate_ring_masks(n, ring_width=2))
+    masks.extend(generate_sector_masks(n))
+    
+    # Sort masks to run outer rings first, then wedges, then bands, then quadrants
+    # (rings with dist=0 first, etc.)
+    print(f"Generated {len(masks)} active boundary and sector masks for exhaustive sweep.", flush=True)
+
+    iter_count = 0
+    improved = False
+
+    for mask, mask_name in masks:
+        iter_count += 1
+        active_vars = np.sum(mask)
+        print(f"\n[Exhaustive Iteration {iter_count}/{len(masks)}] Mask: {mask_name} (Active cells: {active_vars})", flush=True)
+
+        # Create Solver
+        solver = Solver()
+        if args.timeout:
+            solver.set("timeout", args.timeout * 1000)
+
+        # Variables
+        x = [[Bool(f"x_{r}_{c}") for c in range(n)] for r in range(n)]
+
+        # Freeze inactive cells to current grid values
+        for r in range(n):
+            for c in range(n):
+                if not mask[r][c]:
+                    val = bool(current_grid[r][c] == 1)
+                    solver.add(x[r][c] == val)
+
+        # Create padded representation
+        x_padded = []
+        for r in range(n_padded):
+            row = []
+            for c in range(n_padded):
+                if r == 0 or r == n_padded - 1 or c == 0 or c == n_padded - 1:
+                    row.append(False)  # Exterior ring is always dead
+                else:
+                    row.append(x[r-1][c-1])
+            x_padded.append(row)
+
+        # Stability constraints on all cells
+        for r in range(n_padded):
+            for c in range(n_padded):
+                nbrs_indices = get_neighbors_indices(r, c, n_padded)
+                nbrs_vars = [x_padded[nr][nc] for nr, nc in nbrs_indices]
+                nbr_sum = Sum([If(v, 1, 0) if not isinstance(v, (bool, int)) else (1 if v else 0) for v in nbrs_vars])
+
+                if r > 0 and r < n_padded - 1 and c > 0 and c < n_padded - 1:
+                    cell_var = x_padded[r][c]
+                    solver.add(Implies(cell_var, Or(nbr_sum == 2, nbr_sum == 3)))
+                    solver.add(Implies(Not(cell_var), nbr_sum != 3))
+                else:
+                    solver.add(nbr_sum != 3)
+
+        # Objective: Strictly better than current global best
+        target_k = best_live + 1
+        solver.add(Sum([If(x[r][c], 1, 0) for r in range(n) for c in range(n)]) >= target_k)
+
+        # Check and handle lazy cuts
+        lazy_steps = 0
+        while True:
+            start_t = time.time()
+            res = solver.check()
+            elapsed = time.time() - start_t
+
+            if res == sat:
+                m = solver.model()
+                grid_sol = [[1 if m.evaluate(x[r][c]) else 0 for c in range(n)] for r in range(n)]
+                connected, components = verify_connectivity(grid_sol)
+                sol_live = sum(sum(row) for row in grid_sol)
+
+                print(f"  [k={target_k}] Found candidate with {sol_live} cells (lazy step {lazy_steps}, {elapsed:.2f}s)", flush=True)
+
+                if connected:
+                    current_grid = np.array(grid_sol)
+                    best_live = sol_live
+                    improved = True
+                    save_solution(grid_sol, sol_live, n, args.run_id, f"D-ExhaustiveBoundary-{mask_name}")
+                    target_k = best_live + 1
+                    # Since we improved, update the solver's target count and keep solving in this same window!
+                    solver.add(Sum([If(x[r][c], 1, 0) if not isinstance(x[r][c], bool) else (1 if x[r][c] else 0) for r in range(n) for c in range(n)]) >= target_k)
+                else:
+                    # Disconnected! Add lazy cuts
+                    added_cuts = 0
+                    for comp in components:
+                        comp_set = set(comp)
+                        boundary = set()
+                        for cr, cc in comp:
+                            for dr in [-1, 0, 1]:
+                                for dc in [-1, 0, 1]:
+                                    nr, nc = cr + dr, cc + dc
+                                    if 0 <= nr < n and 0 <= nc < n and (nr, nc) not in comp_set:
+                                        boundary.add((nr, nc))
+                        
+                        if boundary:
+                            comp_expr = Or([x[cr][cc] for cr, cc in comp])
+                            boundary_expr = Or([x[br][bc] for br, bc in boundary])
+                            solver.add(Implies(comp_expr, boundary_expr))
+                            added_cuts += 1
+                    
+                    lazy_steps += 1
+                    print(f"    Added {added_cuts} connectivity cuts.", flush=True)
+                    if lazy_steps > 120:
+                        print("    Reached lazy step limit. Moving to next mask.", flush=True)
+                        break
+            else:
+                print(f"  [k={target_k}] UNSAT or Timeout ({elapsed:.2f}s)", flush=True)
+                break
+
+    if improved:
+        print(f"\nExhaustive cycle complete. Successfully improved to {best_live} cells!", flush=True)
+    else:
+        print(f"\nExhaustive cycle complete. No improvements found.", flush=True)
+
+if __name__ == "__main__":
+    main()

@@ -39,3 +39,6 @@ run_id	n	live_cells	density	method_class	variant	status	notes
 56	20	205	51.25%	D	Z3-hybrid-VLNS	keep	Shattered records using new Hybrid Mutation VLNS: 205 cells.
 58	19	182	50.42%	D	Z3-hybrid-VLNS	keep	Shattered records using new Hybrid Mutation VLNS: 182 cells.
 61	32	520	50.78%	D	Z3-hybrid-VLNS	keep	Shattered records using new Hybrid Mutation VLNS: 520 cells.
+62	17	149	51.56%	D	Z3-exhaustive-boundary	keep	Shattered records using Exhaustive Boundary sweeps: 149 cells.
+63	19	183	50.69%	D	Z3-exhaustive-boundary	keep	Shattered records using Exhaustive Boundary sweeps: 183 cells.
+64	20	206	51.50%	D	Z3-exhaustive-boundary	keep	Shattered records using Exhaustive Boundary sweeps: 206 cells.

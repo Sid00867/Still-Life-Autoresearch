@@ -56,6 +56,14 @@
 - [x] Execute hybrid VLNS sweeps on $n \in \{19, 20\}$ (achieved 182 and 205 cells respectively!)
 
 ## Phase 7: Multi-Grid Hybrid VLNS sweeps for n=21, 31, 32
-- [/] Run high-intensity Z3 Hybrid VLNS on $n=21$ (Run 59) to push past 226 cells (in progress...)
-- [/] Run high-intensity Z3 Hybrid VLNS on $n=31$ (Run 60) to push past 486 cells (in progress...)
-- [/] Run high-intensity Z3 Hybrid VLNS on $n=32$ (Run 61) to push past 519 cells (in progress, successfully broke record with 520 cells!)
+- [x] Run high-intensity Z3 Hybrid VLNS on $n=21$ (Run 59) to push past 226 cells (completed, 226 cells held firm!)
+- [x] Run high-intensity Z3 Hybrid VLNS on $n=31$ (Run 60) to push past 486 cells (completed, 486 cells held firm!)
+- [x] Run high-intensity Z3 Hybrid VLNS on $n=32$ (Run 61) to push past 519 cells (completed, successfully broke record with 520 cells!)
+
+## Phase 8: Exhaustive Boundary Ring & Sector VLNS Sweeps (E-BRS-VLNS)
+- [x] Run exhaustive boundary sweeps with 300s timeouts on $n=17$ (Run 62) (Completed, record set at 149 cells!)
+- [x] Run exhaustive boundary sweeps with 300s timeouts on $n=19$ (Run 63) (Completed, record set at 183 cells!)
+- [x] Run exhaustive boundary sweeps with 300s timeouts on $n=20$ (Run 64) (Completed, record set at 206 cells!)
+- [x] Run exhaustive boundary sweeps with 300s timeouts on $n=21$ (Run 65) (Completed, 226 cells held firm!)
+- [/] Run exhaustive boundary sweeps with 300s timeouts on $n=31$ (Run 66) (in progress...)
+- [ ] Run exhaustive boundary sweeps with 300s timeouts on $n=32$ (Run 67)
