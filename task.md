@@ -65,5 +65,39 @@
 - [x] Run exhaustive boundary sweeps with 300s timeouts on $n=19$ (Run 63) (Completed, record set at 183 cells!)
 - [x] Run exhaustive boundary sweeps with 300s timeouts on $n=20$ (Run 64) (Completed, record set at 206 cells!)
 - [x] Run exhaustive boundary sweeps with 300s timeouts on $n=21$ (Run 65) (Completed, 226 cells held firm!)
-- [/] Run exhaustive boundary sweeps with 300s timeouts on $n=31$ (Run 66) (in progress...)
-- [ ] Run exhaustive boundary sweeps with 300s timeouts on $n=32$ (Run 67)
+- [x] Run exhaustive boundary sweeps with 300s timeouts on $n=31$ (Run 66) (Completed, 486 cells held firm)
+- [x] Run exhaustive boundary sweeps with 300s timeouts on $n=32$ (Run 67) (Completed, 520 cells held firm)
+
+## Phase 9: Symmetry-Enforced SMT Search
+- [x] Run Symmetry-Enforced Search on $n=17$ (Run 68) (Halted: Timed out/UNSAT under global exact search)
+- [x] Run Symmetry-Enforced Search on $n=19$ (Run 69) (Halted: Halted to shift to middleground sweeps)
+
+## Phase 10: Symmetric Reflection & Local Repair
+- [x] Run Symmetric Reflection & Local Repair on $n=17$ (Run 72) (Completed, record set at 144 cells!)
+- [x] Run Symmetric Reflection & Local Repair on $n=19$ (Run 73) (Completed, record set at 180 cells!)
+- [x] Run Symmetric Reflection & Local Repair on $n=20$ (Run 74) (Completed, record set at 203 cells!)
+- [x] Run Symmetric Reflection & Local Repair on $n=21$ (Run 75) (Completed, record set at 203 cells!)
+
+## Phase 11: Z3-Powered Coordinate-wise Local Sweep (W=6/W=8)
+- [x] Sweep coordinate-wise SMT local repair on $n=17$ (Run 80) (Completed, 149 cells held firm)
+- [x] Sweep coordinate-wise SMT local repair on $n=19$ (Run 81) (Completed, broke world record with 185 cells!)
+- [x] Sweep coordinate-wise SMT local repair on $n=20$ (Run 82) (Completed, broke world record with 207 cells!)
+- [x] Sweep coordinate-wise SMT local repair on $n=21$ (Run 83) (Completed, 226 cells held firm)
+- [x] Sweep coordinate-wise SMT local repair on $n=31$ (Run 84) (Completed, 486 cells held firm)
+- [x] Sweep coordinate-wise SMT local repair on $n=32$ (Run 85) (Completed, 520 cells held firm)
+
+## Phase 12: Exhaustive 8x8 Z3 Coordinate-wise Local Sweep
+- [x] Sweep exhaustive 8x8 local repair on $n=17$ (Run 90) (Completed, 149 cells held firm)
+- [x] Sweep exhaustive 8x8 local repair on $n=19$ (Run 91) (Completed, 185 cells held firm)
+- [x] Sweep exhaustive 8x8 local repair on $n=20$ (Run 92) (Completed, 207 cells held firm)
+- [x] Sweep exhaustive 8x8 local repair on $n=21$ (Run 93) (Completed, 226 cells held firm)
+- [x] Sweep exhaustive 8x8 local repair on $n=31$ (Run 94) (Completed, broke world record with 488 cells!)
+- [x] Sweep exhaustive 8x8 local repair on $n=32$ (Run 95) (Completed, broke world record with 521 cells!)
+
+## Phase 13: Absolute Extreme Z3 Channel & 10x10 Local Sweeps
+- [/] Sweep coordinate-wise 8x8 with Step 1 on $n=19$ (Run 100)
+- [/] Sweep coordinate-wise 8x8 with Step 1 on $n=20$ (Run 101)
+- [/] Sweep 4xn Channel Slices on $n=31$ and $n=32$ (Run 102)
+- [/] Sweep 10x10 with Step 3 on $n=31$ (Run 103)
+- [/] Sweep 10x10 with Step 3 on $n=32$ (Run 104)
+

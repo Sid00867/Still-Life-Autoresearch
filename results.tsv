@@ -42,3 +42,22 @@ run_id	n	live_cells	density	method_class	variant	status	notes
 62	17	149	51.56%	D	Z3-exhaustive-boundary	keep	Shattered records using Exhaustive Boundary sweeps: 149 cells.
 63	19	183	50.69%	D	Z3-exhaustive-boundary	keep	Shattered records using Exhaustive Boundary sweeps: 183 cells.
 64	20	206	51.50%	D	Z3-exhaustive-boundary	keep	Shattered records using Exhaustive Boundary sweeps: 206 cells.
+65	21	226	51.25%	D	Z3-exhaustive-boundary	keep	Exhaustive Boundary sweeps: 226 cells held firm.
+66	31	486	50.57%	D	Z3-exhaustive-boundary	keep	Exhaustive Boundary sweeps: 486 cells held firm.
+67	32	520	50.78%	D	Z3-exhaustive-boundary	keep	Exhaustive Boundary sweeps: 520 cells held firm.
+72	17	144	49.83%	D	Z3-symmetric-repair	keep	Valid symmetric layout: 144 cells.
+73	19	180	49.86%	D	Z3-symmetric-repair	keep	Valid symmetric layout: 180 cells.
+74	20	203	50.75%	D	Z3-symmetric-repair	keep	Valid symmetric layout: 203 cells.
+75	21	203	46.03%	D	Z3-symmetric-repair	keep	Valid symmetric layout: 203 cells.
+80	17	149	51.56%	D	Z3-local-sweep	keep	Coordinate sweep: 149 cells held firm.
+81	19	185	51.25%	D	Z3-local-sweep	keep	New record asymmetric still life: 185 cells!
+82	20	207	51.75%	D	Z3-local-sweep	keep	New record asymmetric still life: 207 cells!
+83	21	226	51.25%	D	Z3-local-sweep	keep	Coordinate sweep: 226 cells held firm.
+84	31	486	50.57%	D	Z3-local-sweep	keep	Coordinate sweep: 486 cells held firm.
+85	32	520	50.78%	D	Z3-local-sweep	keep	Coordinate sweep: 520 cells held firm.
+90	17	149	51.56%	D	Z3-8x8-sweep	keep	Exhaustive 8x8 sweep: 149 cells held firm.
+91	19	185	51.25%	D	Z3-8x8-sweep	keep	Exhaustive 8x8 sweep: 185 cells held firm.
+92	20	207	51.75%	D	Z3-8x8-sweep	keep	Exhaustive 8x8 sweep: 207 cells held firm.
+93	21	226	51.25%	D	Z3-8x8-sweep	keep	Exhaustive 8x8 sweep: 226 cells held firm.
+94	31	488	50.78%	D	Z3-8x8-sweep	keep	New record asymmetric still life: 488 cells!
+95	32	521	50.88%	D	Z3-8x8-sweep	keep	New record asymmetric still life: 521 cells!

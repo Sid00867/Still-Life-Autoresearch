@@ -1,17 +1,17 @@
 # Research Memory — Connected Maximum-Density Still Life
 
 ## Last Updated
-2026-05-25T05:00:00Z - run_64
+2026-05-28T10:34:00Z - run_95
 
 ## Current Best Results
 | n  | best_live_cells | density% | method | run_id | gap_to_upper |
 |----|-----------------|----------|--------|--------|--------------|
 | 17 | 149             | 51.56%   | D-ExhaustiveBoundary | 62     | 4            |
-| 19 | 183             | 50.69%   | D-ExhaustiveBoundary | 63     | 7            |
-| 20 | 206             | 51.50%   | D-ExhaustiveBoundary | 64     | 5            |
+| 19 | 185             | 51.25%   | D-LocalSweep (6x6)   | 81     | 5            |
+| 20 | 207             | 51.75%   | D-LocalSweep (6x6)   | 82     | 4            |
 | 21 | 226             | 51.25%   | D-VLNS-multi-mask | 37     | 6            |
-| 31 | 486             | 50.57%   | D-VLNS-multi-mask | 27     | 12           |
-| 32 | 520             | 50.78%   | D-HybridVLNS      | 61     | 11           |
+| 31 | 488             | 50.78%   | D-LocalSweep (8x8)   | 94     | 10           |
+| 32 | 521             | 50.88%   | D-LocalSweep (8x8)   | 95     | 10           |
 
 ## What Has Been Tried (method × n matrix)
 | Method Variant | n=17 | n=19 | n=20 | n=21 | n=31 | n=32 |
